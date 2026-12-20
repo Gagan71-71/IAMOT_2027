@@ -1,0 +1,1170 @@
+\documentclass[runningheads]{llncs}
+
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{Targeted Human Review of Automated Property Assessments:\\
+A Pre-Registered Test of Review-Allocation Strategies\\
+for Cook County's 2026 Residential Model}
+
+%% AUTHOR: Fill in before submission
+\author{[Author Name]\inst{1}}
+\authorrunning{[Author]}
+\institute{[Affiliation] \email{[email]}}
+
+\maketitle
+
+\begin{abstract}
+Public agencies increasingly pair automated valuation models with
+limited human review, but rarely test how cases should be chosen for
+that review. We study the allocation problem in residential property
+assessment using the Cook County Assessor's 2026 South-triad model run.
+We built eight review queues from information available before the 2026
+review-selection date: five lagged risk signals, a combined score, a
+learned expected-gap model, and a lowest-value-first benchmark. We froze
+the queues and outcome thresholds with cryptographic hashes before
+reading any 2026 outcome. We then scored them against 5,775 arm's-length
+2026 sales and the 2026 mailed, certified and appeal records for 228,556
+parcels.
+
+Four strategies found large percentage gaps between the model value and
+the 2026 sale price at two to three and a half times the random rate of
+12.1\%: the combined score, value change, the neighbourhood sale gap and
+the learned model. None outperformed simply reviewing the lowest-valued
+homes first. The gaps concentrate in the cheapest homes, which the model
+values well above their sale prices (price-related bias of −0.32). The
+leading queues therefore select a vertical-equity problem rather than
+idiosyncratic errors. Measured in dollars, their advantage disappears
+and the value benchmark falls below random. An exploratory
+expected-dollar-gap score reverses the ranking. Within value tiers, the
+signals still carry information.
+
+Public records cannot identify the effect of human review. They contain
+no review selections, and 41\% of mailed values differ from the model in
+a regular stepped pattern. A regression-discontinuity analysis at the
+Assessor's model-review flags shows a modest rise in value changes and
+no detectable accuracy effect. We conclude that the choice of objective,
+percentage or dollars, decides who receives human attention.
+Review-allocation policies should state that choice explicitly.
+\keywords{algorithmic governance; human-in-the-loop; automated
+valuation; property assessment; review allocation; vertical equity;
+pre-registration}
+\end{abstract}
+\section{Introduction}
+
+Automated valuation models (AVMs) now produce first-pass values for most
+residential parcels in large assessment jurisdictions. Human appraisers
+and analysts review a fraction of those values before notices are
+mailed, and taxpayers can appeal afterwards. This arrangement is a
+familiar form of algorithmic governance. A model makes many routine
+decisions, and scarce human attention is meant to catch the cases the
+model gets wrong. Whether that division of labour serves the public
+depends on a question that is seldom tested directly: \textbf{which
+cases should humans review?}
+
+This is a prediction-policy problem in the sense of Kleinberg et
+al.~(2015). The policy question is not whether the model is accurate on
+average. It is whether a ranking can direct a fixed review budget to the
+cases where review matters. Answering it requires more than a model-fit
+statistic, because an allocation rule must be judged on four counts:
+
+\begin{itemize}
+\tightlist
+\item
+  how well it ranks before the outcome is known;
+\item
+  whom it selects;
+\item
+  what objective it implicitly optimises;
+\item
+  whether reviewing the selected cases improves decisions.
+\end{itemize}
+
+Work on tax audit selection shows that the choice of objective can shift
+scrutiny between income groups (Black et al., 2022). Work on
+human--algorithm interaction shows that advice from algorithms changes
+how officials decide (Green \& Chen, 2021; Alon-Barkat \& Busuioc,
+2023). In property assessment, regressivity is a long-standing concern
+(McMillen \& Singh, 2020; Avenancio-León \& Howard, 2022), so whom
+review targets is a question of equity as well as efficiency.
+
+This paper reports a pre-registered test of review-allocation strategies
+against outcomes from the same assessment year. We use the Cook County
+Assessor's Office (CCAO) 2026 residential model run for eight
+South-triad townships. We reproduced that run from the Assessor's public
+code and inputs, and built all queues from information available by the
+final model run on 30 July 2026. We hashed the queues and outcome
+thresholds before reading any 2026 outcome. Then we evaluated them
+against official 2026 sales, mailed and certified values and appeal
+decisions.
+
+The design separates three questions that are often merged:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Risk identification.} Does a strategy find parcels whose
+  pre-review model value differs greatly from a later sale price?
+\item
+  \textbf{Assessment accuracy.} Are those parcels' mailed and certified
+  values also far from the sale price?
+\item
+  \textbf{Human-review effectiveness.} Does review improve the values of
+  the parcels it touches?
+\end{itemize}
+
+We ask four research questions:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{RQ1:} Do transparent, lagged signals and a learned model
+  identify 2026 high-discrepancy parcels better than random review
+  allocation at 5\%, 15\% and 25\% budgets?
+\item
+  \textbf{RQ2:} Do they outperform a simple benchmark that reviews the
+  lowest-valued parcels first?
+\item
+  \textbf{RQ3:} Are the conclusions stable when discrepancy is measured
+  in dollars, and when review capacity is allocated proportionally
+  across townships?
+\item
+  \textbf{RQ4:} Can public records identify whether human review
+  improved 2026 values?
+\end{itemize}
+
+The pre-registration fixed the strategies, budgets, thresholds, outcome
+window and tests before any outcome was read. It did not record
+directional hypotheses. We therefore state the expectations carried over
+from the earlier demonstration as three hypotheses, worded after the
+freeze and tested only with the frozen design:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{H1:} at least the neighbourhood-gap, combined and learned
+  strategies beat random selection;
+\item
+  \textbf{H2:} some data-driven strategy beats the value benchmark;
+\item
+  \textbf{H3:} the advantage over random selection survives a
+  dollar-based outcome.
+\end{itemize}
+
+\textbf{H1 is supported. H2 and H3 are not, and RQ4 has a negative
+answer.} We investigate the competing explanations behind these results
+in a separately labelled exploratory analysis.
+
+The paper makes three contributions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Empirical.} It provides what is, to our knowledge, the first
+  same-year, pre-registered evaluation of human-review targeting for a
+  production assessment model, built on fully public data.
+\item
+  \textbf{Conceptual.} It shows that review-allocation performance
+  depends on whether errors are scored in percentages or dollars. That
+  choice maps directly onto vertical equity: a percentage objective
+  concentrates human attention on low-value homes, a dollar objective on
+  high-value homes. The pattern mirrors findings from tax-audit
+  selection and gives a concrete governance lesson: the objective of a
+  review-targeting system is a policy choice, not a technical detail.
+\item
+  \textbf{Methodological.} It documents why the effectiveness of human
+  review cannot be identified from public assessment records. It sets
+  out the records and design that would identify it, and provides a
+  frozen, reproducible pipeline that can incorporate review and
+  Board-stage records when they are released.
+\end{enumerate}
+
+\section{Background and conceptual
+framework}
+
+\subsubsection{2.1 Automated valuation and its
+evaluation}
+
+Mass appraisal relies on statistical models of sale prices. Their
+quality is conventionally judged by ratio studies: the ratio of assessed
+value to sale price summarised by its median (level), coefficient of
+dispersion (COD, uniformity) and price-related differential and bias
+(PRD and PRB, vertical equity) (IAAO, 2013). Machine-learning AVMs have
+broadened the toolset and the metrics used to evaluate it (Steurer et
+al., 2021). Their errors are not uniform across the price distribution.
+Assessments tend to be regressive: low-priced homes are assessed at
+higher ratios than high-priced homes (McMillen \& Singh, 2020, 2023).
+Avenancio-León and Howard (2022) document that assessment errors of this
+kind produce racial gaps in effective property-tax burdens across the
+United States.
+
+\subsubsection{2.2 Human review and
+appeals}
+
+Assessment offices correct values through internal desk review before
+mailing and through taxpayer appeals afterwards. Appeals are initiated
+by owners, and which appeals succeed is predictable from the
+characteristics of properties and of the appeals themselves (Weber \&
+McMillen, 2010). Studies in other jurisdictions examine how protests and
+appeals change assessment uniformity (Plummer, 2014; Doerner \&
+Ihlanfeldt, 2014). Desk review differs because the agency chooses whom
+to review. It therefore admits deliberate targeting, and it is in
+principle a lever for equity rather than a source of inequity.
+
+\subsubsection{2.3 Allocating human
+attention}
+
+Choosing cases for scarce review is a familiar problem in tax auditing
+and other inspection settings. Two findings matter here. First, the
+training objective of a targeting model decides whom it selects. Black
+et al.~(2022) show that classifying returns as likely misreported
+concentrates IRS audits on lower-income filers, whereas predicting the
+dollar amount misreported shifts audits toward higher incomes. Second,
+algorithmic advice can change how officials decide (Green \& Chen, 2021;
+Alon-Barkat \& Busuioc, 2023), and public-sector practitioners report
+unmet design needs for fairness and accountability when such systems are
+deployed (Veale et al., 2018; Busuioc, 2021).
+
+\subsection{Framework}
+
+We treat review allocation as a budgeted ranking problem with three
+outcomes, each requiring different evidence:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Risk identification.} A ranking is useful if, among parcels it
+  selects, a large pre-review model-to-market discrepancy is more common
+  than under random selection. This needs only a market benchmark, such
+  as a later arm's-length sale.
+\item
+  \textbf{Assessment accuracy.} A discrepancy between a final value and
+  a sale is evidence of possible inaccuracy, not proof of error. Sale
+  prices carry noise, unusual terms and timing.
+\item
+  \textbf{Review effectiveness.} Review is effective if reviewing a
+  parcel moves its value toward market value more than not reviewing it
+  would have. This requires knowing which parcels were reviewed, and a
+  design that makes reviewed and unreviewed parcels comparable.
+\end{enumerate}
+
+A strategy can succeed at the first outcome without saying anything
+about the third.
+
+\textbf{Why the scoring objective matters.} Write the model value as
+\emph{V} and the sale price as \emph{P}. The percentage gap is
+\textbar{}\emph{V} − \emph{P}\textbar{} / \emph{P}, and the dollar gap
+is that percentage multiplied by \emph{P}. A fixed percentage threshold
+therefore asks for a smaller dollar error on a cheap home than on an
+expensive one: at our 47.29\% threshold, a \$100,000 home qualifies with
+an error of about \$47,000 and a \$500,000 home needs about \$236,000.
+If valuation errors are regressive, so that the spread of
+\emph{V}/\emph{P} widens as \emph{P} falls, a percentage objective will
+place most flagged cases at the bottom of the price distribution. A
+dollar objective will do the reverse, because a moderate percentage
+error on an expensive home is a large dollar error. Neither objective is
+wrong. A percentage objective treats an owner's proportional burden as
+the harm, which is how ratio studies and uniformity standards measure
+fairness (IAAO, 2013). A dollar objective treats the tax base and the
+shift of burden between owners as the harm. The choice is a value
+judgement that a review-allocation system makes whether or not its
+designers state it. We therefore pre-registered both outcomes and treat
+their divergence as a substantive finding rather than a robustness
+check.
+
+\section{Setting and data}
+
+\textbf{Model and population.} The CCAO publishes its residential model
+code and input data. We reproduced the 2026 model run
+\texttt{2026-07-30-ecstatic-carly} (code commit \texttt{39f112d}), which
+produced the pre-review values for eight South-triad townships: Bloom,
+Calumet, Lemont, Orland, Proviso, Rich, Thornton and Worth. The six
+input files match the MD5 checksums in the run's manifest. The
+reproduction ran the official pipeline unmodified. Official per-parcel
+predictions are not public, so the reproduction cannot be compared with
+them directly; its model file differs in size from the official one by
+0.08\%.
+
+The ranking population is every residential parcel valued by the run in
+those townships: classes 202--212, 234, 278 and 295, \textbf{228,556
+parcels}, with no duplicates and no missing model values. The run's
+valuation date is 1 January 2026. Its training sales end on 31 December
+2025.
+
+\textbf{Outcome data.} We downloaded three official extracts through the
+Cook County open-data API on 19 December 2026:
+
+\begin{itemize}
+\tightlist
+\item
+  2026 sales (dataset \texttt{wvhk-k5uv}; 10,261 rows in the eight
+  townships);
+\item
+  2026 assessed values by stage (\texttt{uzyt-m557}; 329,300 rows);
+\item
+  2026 Assessor appeal decisions (\texttt{y282-6ig3}; 66,039 rows).
+\end{itemize}
+
+Their SHA-256 hashes are recorded in the replication package. Mailed
+values exist for all eight townships and certified values for five.
+Board of Review values did not yet exist for any study township.
+
+\textbf{Outcome sample.} A sale qualifies if it is single-parcel, passes
+the Assessor's three public sale filters (same sale repeated within 365
+days, price under \$10,000, excluded deed types), belongs to a
+population parcel with an unchanged class, and is the parcel's earliest
+2026 sale. The primary window is January to October 2026, fixed in
+advance because later months were still being recorded. The resulting
+sample is \textbf{5,775 sold parcels (2.5\% of the population)}. Sold
+parcels are spread evenly across value quartiles (25.6\%, 25.8\%, 24.8\%
+and 23.8\%), so the sample is not concentrated in one part of the price
+distribution.
+
+\section{Methods}
+
+\subsubsection{4.1 Temporal design and
+pre-registration}
+
+Desk review takes place between the final model run and the mailing of
+notices. We therefore set the selection time to the final model run, 30
+July 2026, which is no later than any real selection. Every targeting
+signal uses information dated on or before that point: the 2026 model
+value, 2025 roll values, valid sales to 31 December 2025, and the
+model's own held-out errors on 2024--2025 sales. No 2026 sale, mailed
+value or appeal enters any score. A temporal register in the
+supplementary material lists each variable with its observation date,
+availability date and leakage risk.
+
+Before any 2026 outcome was read, we froze three things with SHA-256
+hashes:
+
+\begin{itemize}
+\tightlist
+\item
+  each parcel's score and rank under every strategy;
+\item
+  township quotas;
+\item
+  the outcome thresholds and window.
+\end{itemize}
+
+The evaluation code refuses to run if the frozen files change. An
+automated test confirms that it refuses. The freeze is an internal,
+hash-stamped pre-registration: the manifest and hashes were recorded
+before outcomes were read, but they were not lodged with a public
+registry at that time, so readers must rely on the recorded hashes and
+the reproducible build rather than a third-party timestamp.
+
+\subsection{Strategies}
+
+The strategies follow an earlier demonstration on 2019--2020 data
+{[}citation to the author's earlier study{]}, re-dated to the 2026
+selection time (Table 1).
+
+\textbf{Table 1. Review-allocation strategies (scores computed at the 30
+July 2026 selection time).}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Strategy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Score (higher = reviewed first)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Parcels with a score
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Value change & Absolute \% change from 2025 certified value to 2026
+model value & 228,553 \\
+Parcel sale gap & Absolute \% gap between 2026 model value and the
+parcel's last valid 2024--2025 sale & 13,425 \\
+Neighbourhood sale gap & Mean held-out \% error of the 2026 model in the
+parcel's neighbourhood (2024--2025 sales) & 228,254 \\
+Low comparable-sale support & Inverse of valid 2025 sales per parcel in
+the neighbourhood & 228,556 \\
+Stage disagreement & Absolute \% gap between 2025 certified and 2025
+mailed values & 228,553 (2,569 non-zero) \\
+Combined lagged risk & Mean percentile of the five signals above &
+228,556 \\
+Learned expected-gap model & Ridge regression of held-out \% error
+(capped at its 99th percentile) on the logs of the five signals, trained
+on 7,872 held-out 2024--2025 sales; each township is predicted by a
+model trained without it & 228,556 \\
+Lowest value first (benchmark) & Negative 2026 model value & 228,556 \\
+\end{longtable}
+
+\textbf{How queues are filled.} Missing scores rank last. Ties are
+broken by a hash of a seed and the parcel identifier. Budgets are 5\%,
+15\% and 25\% of the population (11,428, 34,284 and 57,139 parcels).
+
+\textbf{Two designs.} We use countywide ranking, and a
+township-proportional design that gives each township a quota equal to
+its share of parcels.
+
+\textbf{Random baseline.} Random selection is evaluated exactly, and
+with 1,000 simulated draws per budget and design.
+
+\subsection{Outcomes}
+
+\textbf{Outcome 1 (risk identification).} The absolute percentage gap
+between the 2026 model value and the 2026 sale price. A sale is
+high-discrepancy if the gap is at least \textbf{47.29\%}, the 90th
+percentile of the model's held-out errors on 7,872 single-card validated
+sales from 2024--2025. We fixed this threshold before seeing 2026
+outcomes. A dollar alternative (\$94,034, the 90th percentile of
+held-out dollar errors) was frozen the same way.
+
+\textbf{Outcome 2 (assessment accuracy).} The same gap using the 2026
+mailed value (mailed assessed value divided by the 10\% residential
+level of assessment), and the certified value where certified.
+
+\textbf{Outcome 3 (review).} We describe the difference between the
+rounded model value and the mailed value, and whether changed values
+moved toward the 2026 sale. We also record Assessor appeal decisions.
+
+\subsection{Statistical analysis}
+
+For each outcome, strategy, budget and design we report:
+
+\begin{itemize}
+\tightlist
+\item
+  precision: the high-discrepancy share among selected sold parcels;
+\item
+  recall;
+\item
+  coverage of observed outcomes;
+\item
+  mean percentage and dollar discrepancy.
+\end{itemize}
+
+\textbf{Exact conditional test.} Under random selection, given how many
+selected parcels sold, the number of high-discrepancy parcels is
+hypergeometric. For the township design it is a convolution of township
+hypergeometrics. One-sided exact p-values are Holm-adjusted across the
+24 strategy-by-budget tests in each outcome and design.
+
+\textbf{Bootstrap.} We resample the 238 neighbourhoods that contain
+sales (1,000 replicates) and compute intervals for the difference from
+the base rate and from the benchmark.
+
+\textbf{Verdict rule.} We call a strategy better (or worse) than random
+only when the Holm-adjusted test and the bootstrap interval agree.
+
+\textbf{Robustness checks.} Thresholds of 20\% and 30\%; the dollar
+threshold; January--June sales only; sales after the selection date
+only; warranty deeds only; excluding parcels with model quality flags;
+ratio trimming; a township-by-month level-and-trend adjustment; all 2026
+sales; and an outcome-defined top decile.
+
+\textbf{Exploratory analyses.} All analyses in Section 5.4 were
+specified after outcomes were seen and are labelled exploratory. They
+comprise:
+
+\begin{itemize}
+\tightlist
+\item
+  logistic regressions with neighbourhood-clustered errors;
+\item
+  within-value-tier exact tests;
+\item
+  ratio-study vertical-equity measures (PRD, PRB);
+\item
+  whole-ranking metrics (AUC and average precision);
+\item
+  new strategies and designs;
+\item
+  a regression-discontinuity analysis of the Assessor's review flags.
+\end{itemize}
+
+\textbf{Verification.} A separate re-implementation, sharing no code
+with the pipeline, reproduced all 24 headline precision and p-value
+results exactly.
+
+\subsection{Reproducibility}
+
+The analysis runs in four stages from public inputs:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Stage A} rebuilds the queues from the model run and freezes
+  them. Re-running it on the same inputs reproduces the frozen score
+  file byte for byte.
+\item
+  \textbf{Stage B} reads the 2026 extracts, refuses to run if any frozen
+  file has changed, and writes every pre-registered table.
+\item
+  \textbf{Stage C} writes the exploratory tables and figures.
+\item
+  \textbf{Checks.} An executed notebook re-runs stage B and confirms
+  that its tables are identical. A reconciliation script checks that
+  every count and rate agrees across tables, logs and figures. Automated
+  tests cover the scoring, quota, testing and freezing logic on
+  synthetic data.
+\end{enumerate}
+
+The supplementary material lists the software versions, the data hashes
+and the exact commands. Board of Review values are not yet available for
+the study townships. Stage B adds a Board variant of Outcome 2
+automatically once they are published, so the analysis can be completed
+without redesign.
+
+\section{Results}
+
+\subsubsection{5.1 Risk identification
+(RQ1)}
+
+Of the 5,775 sold parcels, 697 (12.1\%) had a 2026 model-to-sale gap of
+47.29\% or more. Random selection's precision averages 12.1\%. The
+middle 95\% of random draws spans 8.7--15.8\% at the 5\% budget and
+10.7--13.6\% at 25\%.
+
+\textbf{Table 2. Outcome 1 precision (\%), countywide design, by
+budget.} ``Better'' or ``worse'' means the Holm-adjusted exact test and
+the neighbourhood bootstrap agree.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Strategy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+5\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+15\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+25\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Versus random
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Combined lagged risk & 41.9 & 30.1 & 24.2 & better at all budgets \\
+Lowest value first (benchmark) & 39.5 & 29.2 & 25.5 & better at all
+budgets \\
+Value change & 38.7* & 29.9 & 22.8 & better at all budgets \\
+Learned expected-gap model & 31.5 & 27.1 & 23.0 & better at all
+budgets \\
+Neighbourhood sale gap & 30.1 & 27.4 & 24.1 & better at all budgets \\
+Low comparable-sale support & 10.2 & 17.2 & 14.8 & not
+distinguishable \\
+Stage disagreement & 11.6 & 12.8 & 12.4 & not distinguishable \\
+Parcel sale gap & 5.5 & 9.1 & 10.4 & worse at 5\% and 15\% \\
+Random (mean of 1,000 draws) & 12.2 & 12.0 & 12.1 & \\
+\end{longtable}
+
+*Only 31 sold parcels.
+
+H1 is supported. The neighbourhood-gap, combined and learned strategies,
+and value change, find high-discrepancy sales at 2.0 to 3.5 times the
+random rate (Figure 1). At the 15\% and 25\% budgets these five queues
+stay better than random under every robustness check in Section 4.4 and
+at the 20\% and 30\% thresholds. At the 5\% budget a few lose
+significance in the smaller samples (sales after the selection date,
+warranty deeds only). Two signals add nothing. Low comparable support
+and stage disagreement are not distinguishable from random. The parcel
+sale gap is worse than random at the pre-registered threshold, although
+it beats random at the looser 20\% and 30\% thresholds, which suggests
+it detects moderate rather than extreme gaps. Two signals have little
+coverage: the parcel sale gap scores only 13,425 parcels and stage
+disagreement is non-zero for 2,569.
+
+\includegraphics[width=5.83333in,height=3.64583in]{media/rId34.png}
+
+Figure 1. Outcome 1 precision by budget, countywide design. The shaded
+band is the middle 95\% of 1,000 random draws.
+
+\subsubsection{5.2 The value benchmark
+(RQ2)}
+
+H2 is not supported. No strategy's precision is significantly above the
+lowest-value benchmark at any budget. The paired bootstrap intervals for
+the difference include zero or lie below it. The parcel-gap,
+comparable-support and stage-disagreement strategies are significantly
+below the benchmark at every budget. Ranking metrics over the whole
+population tell the same story for the percentage outcome. The
+benchmark's AUC is 0.728 (95\% CI 0.691--0.762), against 0.718 for the
+neighbourhood gap, 0.698 for the learned model and 0.642 for the
+combined score. The learned model adds little to the neighbourhood
+signal it is built from: their 15\% queues share 92\% of parcels, and
+their scores have a Spearman correlation of 0.96.
+
+\subsubsection{5.3 Dollars and township allocation
+(RQ3)}
+
+H3 is not supported. The dollar threshold flags 1,042 sales (18.0\%),
+and the picture changes completely:
+
+\begin{itemize}
+\tightlist
+\item
+  the benchmark falls below random (9.0\%, 10.3\% and 11.5\% at the
+  three budgets);
+\item
+  the neighbourhood-gap, learned, combined and value-change queues are
+  not distinguishable from random;
+\item
+  the parcel sale gap, the weakest strategy on percentages, becomes
+  better than random (35.7\%, 25.3\% and 22.1\%);
+\item
+  low comparable-sale support becomes better than random at the 25\%
+  budget (22.0\%).
+\end{itemize}
+
+Township-proportional allocation also shrinks the gains. At 15\%, the
+benchmark reaches 20.0\%, the neighbourhood gap 19.6\% and the learned
+model 16.4\%. At the 5\% budget only the benchmark remains better than
+random.
+
+\subsubsection{5.4 Why the value benchmark wins
+(exploratory)}
+
+Three alternative explanations could account for the lowest-value-first
+result:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  low-value homes are simply valued less accurately, and the signals
+  proxy for value;
+\item
+  the signals carry independent information, but value dominates;
+\item
+  the result reflects noise in low-priced sale records.
+\end{enumerate}
+
+\textbf{Errors concentrate at the bottom of the price distribution, and
+they are over-valuations.} The high-discrepancy rate falls from 25.5\%
+in the lowest model-value quartile to 3.4\% in the highest. In the
+lowest sale-price decile (median price \$80,000; Figure 2), the median
+model-to-sale ratio is 1.80, and 70.5\% of sales exceed the threshold.
+In the second decile the ratio is 1.11 and the rate 22.5\%. From the
+fifth decile up, rates are below 5\%.
+
+Most high gaps are over-valuations: 86.5\% in the lowest quartile and
+91.5\% or more in the others. The model's ratio study shows strong
+regressivity: PRD 1.143 and PRB −0.315 (SE 0.012), far outside the IAAO
+ranges of 0.98--1.03 and ±0.05 (IAAO, 2013). Mailed values are slightly
+less regressive (PRD 1.120, PRB −0.217).
+
+Explanation 3 cannot be excluded entirely, because the Assessor's own
+sale-validation flag is not published for 2026. The pattern persists,
+however, under warranty deeds only, ratio trimming and the
+level-and-trend adjustment. The same gradient appears in the model's own
+held-out test sales from November 2024 to December 2025 (7,872 sales),
+which carry no 2026 information: in their lowest sale-price decile the
+median ratio is 1.57 and 56.9\% exceed the threshold, against 0.3\% to
+0.8\% in the top four deciles. The value benchmark therefore wins
+because the dominant form of large percentage error in 2026 is the
+over-valuation of the cheapest homes. That is a vertical-equity problem,
+not a scatter of idiosyncratic errors.
+
+\textbf{The signals carry information beyond value.} Two analyses hold
+value fixed:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Within value tiers.} Every leading queue holds more
+  high-discrepancy sales than its own mix of value tiers would predict.
+  At 15\%: combined 153 against 104.0 expected; learned model 199
+  against 157.2; neighbourhood gap 211 against 173.1; value change 133
+  against 95.9. All are Holm-adjusted p \textless{} 0.001 under a
+  within-tier exact test.
+\item
+  \textbf{Logistic regressions.} These control for log model value and
+  township, with neighbourhood-clustered errors. Moving from the bottom
+  to the top of the score range multiplies the odds of a high gap by
+  3.52 for the neighbourhood gap (p \textless{} 0.001), 2.39 for the
+  learned model, 2.19 for the combined score and 1.93 for value change,
+  all Holm-adjusted p \textless{} 0.01. Explanation 2 is therefore also
+  true: value dominates, but the signals are informative.
+\end{itemize}
+
+\textbf{Townships differ mainly by value and uniformity.} Township
+high-discrepancy rates range from 2.0\% (Orland) and 3.7\% (Lemont) to
+22.8\% (Thornton) and 25.5\% (Calumet). Across the eight townships, the
+rate is almost perfectly rank-correlated with low median value (Spearman
+−0.95) and with the model's COD (0.98). The township differences are
+largely the same vertical-equity gradient seen across townships.
+
+\textbf{Percentages versus dollars.} A given percentage gap is worth
+fewer dollars on a cheap home. In the lowest quartile, 377 sales are
+high on the percentage measure but only 170 on the dollar measure. In
+the highest quartile the counts are 47 and 366. The two outcomes are
+different targets, and a queue that optimises one selects the wrong
+homes for the other.
+
+\textbf{New strategies and designs.} We tested two designs, both
+exploratory:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Expected-dollar-gap score} (the learned percentage gap
+  multiplied by model value). It is the best strategy for the dollar
+  outcome: 40.9\%, 33.9\% and 31.8\% at the three budgets against 18.0\%
+  at random; AUC 0.659 against 0.398 for the benchmark. For the
+  percentage outcome it is worse than random. This directly parallels
+  the classification-versus-regression result in audit selection (Black
+  et al., 2022).
+\item
+  \textbf{Value-tier-proportional allocation}, which forces each value
+  quartile to receive a quarter of the budget. It lowers percentage
+  precision (combined 18.9\% at 15\%) but spreads review evenly across
+  the price distribution.
+\item
+  \textbf{Combined score ranked within value deciles}, which removes
+  value from the ranking. It is not distinguishable from random on
+  percentages and is better than random on dollars at 15\% and 25\%
+  (26.4\% and 24.7\%).
+\end{itemize}
+
+Neither design dominates. The objective determines the winner.
+
+\textbf{Who each queue selects.} The composition of whole queues, sold
+or not, makes the same point from the selection side. At the 15\% budget
+the benchmark is entirely bottom-quartile parcels, by construction. The
+neighbourhood-gap queue is 79.8\% bottom quartile and the learned queue
+74.1\%, with median model values of about \$133,000 and \$136,000
+against a population median of about \$261,000. The combined queue is
+61.1\% bottom quartile and the value-change queue 56.6\%. The
+parcel-sale-gap and stage-disagreement queues are spread almost exactly
+evenly across quartiles. That is because only 13,425 parcels have a
+recent sale and only 2,569 have a non-zero stage gap, so most of each
+15\% queue is filled by the random tie-break. Their weak results partly
+reflect coverage rather than signal: they rank well only where they have
+data. An agency adopting the leading percentage queues would, in effect,
+adopt a policy of reviewing mainly its lowest-valued homes. It should do
+so knowingly.
+
+\includegraphics[width=5.83333in,height=3.33333in]{media/rId40.png}
+
+Figure 2. Median ratio of 2026 model value to 2026 sale price, and
+high-discrepancy rate, by sale-price decile.
+
+\subsubsection{5.5 Assessment accuracy (Outcome
+2)}
+
+Mailed values show the same picture (Table 3). The base rate is 12.2\%.
+The benchmark's precision is 42.2\%, 32.4\% and 27.8\%. The combined,
+neighbourhood-gap and learned queues are better than random at every
+budget, and value change at 15\% and 25\%, but none is better than the
+benchmark. Ratio statistics for the mailed roll are as follows:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Roll
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Median ratio
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+COD
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+PRD
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Mailed, all eight townships & 0.904 & 29.6 & 1.120 \\
+Certified, five townships & 0.900 & 21.4 & 1.071 \\
+IAAO guidance & & 5--15 (older, heterogeneous areas) & 0.98--1.03 \\
+\end{longtable}
+
+The two rows cover different townships and are not directly comparable.
+By township, COD ranges from 13.4 in Orland to 43.4 for mailed values in
+Thornton. These are sale-price discrepancies, not confirmed errors: no
+public record adjudicates assessment error.
+
+\subsection{Human review (RQ4)}
+
+RQ4 has a negative answer. Public records do not identify the effect of
+review.
+
+\textbf{No review records.} No public dataset records which parcels were
+desk-reviewed, what reviewers found, or which changes reviews caused.
+
+\textbf{Widespread, regular changes.} The mailed value differs from the
+rounded model value by more than 0.5\% for 93,500 of 228,415 parcels
+(40.9\%), between 34.2\% in Rich and 57.6\% in Calumet. 80\% of changes
+are decreases, and 39\% are exactly \$10,000 down. Changes this
+widespread and regular are more consistent with a systematic step than
+with case-by-case review. That step may be a post-model adjustment or a
+difference between our reproduction and the official run, and public
+records cannot tell which.
+
+\textbf{Changes and accuracy.} Among sold parcels with changed values,
+the mailed value moved closer to the sale for only 40.0\% of sales
+before the selection date and 41.1\% after it. Mean error fell slightly,
+from 37.2\% to 36.1\% before the selection date and from 37.5\% to
+36.7\% after.
+
+\textbf{Appeals.} The Assessor changed the value for 7,211 of the
+179,040 parcels in townships whose Assessor appeals had closed (4.0\%).
+The benchmark, neighbourhood-gap and learned queues pick appeal-changed
+parcels less often than random. Stage disagreement picks them more
+often. Appeal outcomes therefore track something other than the
+model-to-sale gap, consistent with appeals being initiated by owners
+rather than targeted (Weber \& McMillen, 2010).
+
+\textbf{A quasi-experimental alternative.} The CCAO model attaches
+desk-review flags when the 2026 value is more than 50\% above, or more
+than 5\% below, the 2025 certified value. We verified that both flags
+are exact deterministic functions of that change. Local linear
+regression discontinuities, with triangular kernels and
+neighbourhood-clustered errors, give:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{+50\% threshold.} The probability that the mailed value
+  differs from the model jumps by 7.3, 7.5 and 7.2 percentage points at
+  bandwidths of 2.5, 5 and 10 points (SE 4.4, 3.9 and 2.5).
+\item
+  \textbf{−5\% threshold.} Estimates are unstable: −1.8, +10.0 and +11.8
+  points (SE 4.7, 5.4 and 5.6).
+\item
+  \textbf{Accuracy against 2026 sales.} No effect is detectable at
+  either threshold (90 to 806 sales within the bandwidths).
+\end{itemize}
+
+The flags appear to raise the chance that a value is changed, but the
+design lacks a measured first stage on actual review and the power to
+detect accuracy effects (Figure 3).
+
+\includegraphics[width=5.83333in,height=2.33333in]{media/rId45.png}
+
+Figure 3. Share of parcels whose mailed value differs from the model, by
+the 2026 model value's change from the 2025 certified value, around the
+Assessor's review-flag thresholds.
+
+\section{Discussion}
+
+\subsubsection{6.1 What the evidence
+establishes}
+
+The evidence establishes three findings.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Transparent signals identify risk.} Lagged signals and a
+  simple learned model identify parcels at risk of large percentage
+  discrepancies far better than random review allocation, in the same
+  assessment year, under a pre-registered design.
+\item
+  \textbf{The risk is mostly the cheapest homes.} It is concentrated in
+  the cheapest homes, where the 2026 model over-values relative to sale
+  prices. A rule that reviews the lowest-valued homes first does as well
+  as any data-driven strategy.
+\item
+  \textbf{The objective decides who is reviewed.} Changing the outcome
+  from percentages to dollars reverses which queues work best, because
+  the two outcomes point to different homes.
+\end{enumerate}
+
+\subsubsection{6.2 What it contradicts and what it fails to
+establish}
+
+The results run against the premise that data-driven risk signals are
+needed to target review: here, none adds precision beyond reviewing the
+cheapest homes first. They also contradict the implicit assumption that
+a single risk score can serve every review objective. The study does not
+establish that any queue would improve assessments if reviewed. It does
+not establish that the measured discrepancies are errors, nor that the
+Assessor's own review changed values for the better.
+
+\subsubsection{6.3 Implications for review allocation and algorithmic
+governance}
+
+For assessment offices, a percentage-based review queue is in practice a
+vertical-equity intervention. It points reviewers at the over-valued
+bottom of the market, which is where regressivity harms owners most
+(McMillen \& Singh, 2020; Avenancio-León \& Howard, 2022). A
+dollar-based queue points reviewers at expensive homes, where
+under-valuation shifts the tax burden onto others. Both are defensible,
+and neither is neutral.
+
+The size of the trade-off is concrete. At a 15\% budget, the
+lowest-value queue covers 864 sold parcels. 29.2\% of them have a large
+percentage gap, but only 10.3\% have a large dollar gap, below the
+18.0\% random rate. The exploratory expected-dollar-gap queue covers 757
+sold parcels. 33.9\% of them have a large dollar gap, but only 5.4\%
+have a large percentage gap, below the 12.1\% random rate. Each queue is
+close to the best available for its own objective and worse than random
+for the other. A single office with a single review budget cannot buy
+both with one ranking. It can split the budget between rankings, use a
+value-tier-proportional design, or state which harm it is correcting. In
+each case the choice should be made by people accountable for the
+assessment, not left to whichever objective a model happened to be
+trained on.
+
+Offices should therefore:
+
+\begin{itemize}
+\tightlist
+\item
+  choose and publish the objective;
+\item
+  report value-tier composition alongside precision;
+\item
+  consider tier-proportional budgets when both objectives matter;
+\item
+  record review selections and outcomes, so that effectiveness can be
+  measured.
+\end{itemize}
+
+For algorithmic governance more broadly, the study adds a
+production-scale, same-year case to evidence from auditing (Black et
+al., 2022). Who receives human attention is determined by the objective
+encoded in the targeting system. Accountability frameworks for
+human-in-the-loop systems (Veale et al., 2018; Busuioc, 2021) should
+treat that objective, and the records needed to audit its effects, as
+part of the system to be governed.
+
+\subsubsection{6.4 What would identify the effect of
+review}
+
+The negative answer to RQ4 is a statement about records, not about
+review. Three kinds of record would change it:
+
+\begin{itemize}
+\tightlist
+\item
+  the list of parcels selected for desk review, with the date of
+  selection;
+\item
+  each reviewer's finding and the value before and after the review;
+\item
+  the official pre-review model value for every parcel, which would
+  settle whether the stepped model-to-mailed differences come from
+  review or from a post-model adjustment.
+\end{itemize}
+
+With those records, three designs become available:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Regression discontinuity with a measured first stage.} The
+  Assessor's flag thresholds already create a discontinuity in the
+  chance of a value change. With selection lists, the first stage would
+  be measured directly, and the review effect estimated at the
+  thresholds. Its power would still be limited by the small share of
+  parcels that sell.
+\item
+  \textbf{Difference-in-differences across years.} Comparing reviewed
+  and unreviewed parcels' ratios before and after review, using sales in
+  adjacent years, would widen the outcome sample.
+\item
+  \textbf{A randomised audit.} An office could randomise a small share
+  of its review capacity, or the order in which flagged parcels are
+  reviewed. That is the cleanest design and costs little.
+\end{enumerate}
+
+Until such records exist, studies of human-in-the-loop assessment can
+measure where review is pointed but not what it achieves. We have
+prepared records requests for the selection lists, review findings and
+official pre-review values. The pipeline is built to ingest them without
+redesign.
+
+\subsection{Generalisation}
+
+The core finding concerns the interaction of regressive valuation errors
+with percentage-based targeting. It should transfer to any jurisdiction
+whose model errors are regressive. The specific precision levels, the
+weakness of the parcel-gap and stage signals, and the township results
+are specific to these eight townships and to 2026.
+
+\section{Limitations}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Outcome coverage.} Outcomes are observed only for parcels that
+  sold: 2.5\% of the population, between 31 and 1,621 selected parcels
+  per queue.
+\item
+  \textbf{Sale noise.} Sale prices are noisy, and the Assessor's
+  sale-validation flag is not public for 2026, so some low-price sales
+  may not be arm's-length.
+\item
+  \textbf{Reproduced model.} The model values are a reproduction. Their
+  exact agreement with the official file cannot be verified.
+\item
+  \textbf{Recording lag.} The 2026 sales window ends in October because
+  later sales are still being recorded.
+\item
+  \textbf{Board stage.} Board of Review values for the study townships
+  did not yet exist.
+\item
+  \textbf{No review records.} Desk-review records are not public, so
+  review effectiveness is not identified.
+\item
+  \textbf{Exploratory analyses.} The analyses in Section 5.4 are post
+  hoc.
+\item
+  \textbf{Internal pre-registration.} The freeze was recorded with
+  hashes but not lodged with a public registry, and the hypotheses were
+  worded after it.
+\item
+  \textbf{Scope.} The study covers one county, one year and eight
+  townships.
+\end{itemize}
+
+\textbf{Threats to validity.} \emph{Construct validity}: a large gap
+between a model value and a single sale is a proxy for valuation error,
+not a measurement of it. We address this with alternative thresholds, a
+dollar measure, an outcome defined by rank, and trimming, but cannot
+remove it. \emph{Internal validity}: the pre-registration protects the
+confirmatory results from choices made after seeing outcomes. The
+exploratory results in Section 5.4 have no such protection and should be
+read as hypotheses for the next assessment cycle. \emph{Statistical
+conclusion validity}: Holm adjustment and the neighbourhood bootstrap
+guard against multiplicity and within-neighbourhood correlation. The 5\%
+budget has small samples for some strategies, notably value change with
+31 sold parcels. \emph{External validity}: the leading result depends on
+regressive model errors, which the IAAO ranges show are severe here. It
+should not be expected where models are vertically equitable.
+
+\section{Conclusion}
+
+A pre-registered, same-year test shows that transparent signals can
+direct scarce human review toward large valuation discrepancies, but
+that the largest discrepancies are the regressive over-valuation of
+low-value homes. A rule as simple as reviewing the cheapest homes first
+captures them as well as any model. Whether that is the right target
+depends on whether review aims to correct proportional or absolute
+errors, a policy choice that current practice leaves implicit. Measuring
+whether review itself works requires records that assessment offices do
+not yet publish. Our pipeline is frozen and ready to incorporate them.
+
+\subsection{Declarations}
+
+\textbf{Data availability.} All outcome data are official Cook County
+open data (datasets \texttt{wvhk-k5uv}, \texttt{uzyt-m557} and
+\texttt{y282-6ig3}), retrieved 19 December 2026 with recorded SHA-256
+hashes. Model inputs are the CCAO's published 2026 inputs. Parcel-level
+extracts are not redistributed. The replication package contains code,
+frozen queues keyed by a one-way hash of the parcel identifier,
+aggregate tables and instructions to re-acquire the data.
+
+\textbf{Code availability.} {[}Repository link withheld for double-blind
+review.{]}
+
+\textbf{Ethics and privacy.} The study uses public administrative
+records about properties. No human subjects were contacted. No parcel
+identifiers, owner names or transaction parties appear in any output.
+
+\textbf{Use of AI tools.} {[}To be completed by the author before
+submission, describing accurately how generative AI assistance was used
+in code, analysis and drafting, in line with the conference and
+publisher policy.{]}
+
+\textbf{Competing interests.} {[}To be completed by the author.{]}
+
+\subsection{References}
+
+Alon-Barkat, S., \& Busuioc, M. (2023). Human--AI interactions in public
+sector decision making: ``Automation bias'' and ``selective adherence''
+to algorithmic advice. \emph{Journal of Public Administration Research
+and Theory, 33}(1), 153--169. https://doi.org/10.1093/jopart/muac007
+
+Avenancio-León, C. F., \& Howard, T. (2022). The assessment gap: Racial
+inequalities in property taxation. \emph{The Quarterly Journal of
+Economics, 137}(3), 1383--1434. https://doi.org/10.1093/qje/qjac009
+
+Black, E., Elzayn, H., Chouldechova, A., Goldin, J., \& Ho, D. E.
+(2022). Algorithmic fairness and vertical equity: Income fairness with
+IRS tax audit models. In \emph{Proceedings of the 2022 ACM Conference on
+Fairness, Accountability, and Transparency (FAccT '22)}.
+https://doi.org/10.1145/3531146.3533204
+
+Busuioc, M. (2021). Accountable artificial intelligence: Holding
+algorithms to account. \emph{Public Administration Review, 81}(5),
+825--836. https://doi.org/10.1111/puar.13293
+
+Doerner, W. M., \& Ihlanfeldt, K. R. (2014). An empirical analysis of
+the property tax appeals process. \emph{Journal of Property Tax
+Assessment \& Administration, 11}(4), 5--34.
+https://doi.org/10.63642/1357-1419.1167
+
+Green, B., \& Chen, Y. (2021). Algorithmic risk assessments can alter
+human decision-making processes in high-stakes government contexts.
+\emph{Proceedings of the ACM on Human-Computer Interaction, 5}(CSCW2),
+Article 418. https://doi.org/10.1145/3479562
+
+International Association of Assessing Officers (IAAO). (2013).
+\emph{Standard on ratio studies}. IAAO.
+
+Kleinberg, J., Ludwig, J., Mullainathan, S., \& Obermeyer, Z. (2015).
+Prediction policy problems. \emph{American Economic Review, 105}(5),
+491--495. https://doi.org/10.1257/aer.p20151023
+
+McMillen, D., \& Singh, R. (2020). Assessment regressivity and property
+taxation. \emph{The Journal of Real Estate Finance and Economics,
+60}(1), 155--169. https://doi.org/10.1007/s11146-019-09715-x
+
+McMillen, D., \& Singh, R. (2023). Measures of vertical inequality in
+assessments. \emph{Journal of Housing Economics, 61}, Article 101950.
+https://doi.org/10.1016/j.jhe.2023.101950
+
+Plummer, E. (2014). The effects of property tax protests on the
+assessment uniformity of residential properties. \emph{Real Estate
+Economics, 42}(4), 900--937. https://doi.org/10.1111/1540-6229.12080
+
+Steurer, M., Hill, R. J., \& Pfeifer, N. (2021). Metrics for evaluating
+the performance of machine learning based automated valuation models.
+\emph{Journal of Property Research, 38}(2), 99--129.
+https://doi.org/10.1080/09599916.2020.1858937
+
+Veale, M., Van Kleek, M., \& Binns, R. (2018). Fairness and
+accountability design needs for algorithmic support in high-stakes
+public sector decision-making. In \emph{Proceedings of the 2018 CHI
+Conference on Human Factors in Computing Systems} (Paper 440).
+https://doi.org/10.1145/3173574.3174014
+
+Weber, R. N., \& McMillen, D. P. (2010). Ask and ye shall receive?
+Predicting the successful appeal of property tax assessments.
+\emph{Public Finance Review, 38}(1), 74--101.
+https://doi.org/10.1177/1091142109358703
+
+\textbf{Data and software sources (not academic references).} Cook
+County Assessor's Office, \emph{model-res-avm} (GitHub repository,
+commit 39f112d8e194c008c93bd985aaf39a99c64c02e9, tag
+2026-assessment-year). Cook County open data: Assessor -- Parcel Sales
+(\texttt{wvhk-k5uv}), Assessor -- Assessed Values (\texttt{uzyt-m557}),
+Assessor -- Appeals (\texttt{y282-6ig3}), Board of Review Appeal
+Decision History (\texttt{7pny-nedm}).
+
+\end{document}
