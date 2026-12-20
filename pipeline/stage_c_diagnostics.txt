@@ -1,0 +1,62 @@
+TRACE-HR 2026 — Stage C Diagnostics Report
+============================================================
+
+PROXY LIMITATION
+----------------------------------------
+This analysis uses MAILED values as proxy for MODEL values.
+Model values require reproducing the CCAO model run (commit 39f112d8).
+The manuscript reports 40.9% of mailed values differ from model values
+by more than 0.5%, so results will differ when model values are used.
+Threshold: 65.14% (manuscript: 47.29%)
+Base rate: 6.3% (manuscript: 12.1%)
+
+POPULATION
+----------------------------------------
+Pipeline: 227957 parcels
+Manuscript: 228,556 parcels
+Difference: -599 (expected; manuscript uses model run output)
+
+OUTCOME SALES
+----------------------------------------
+Pipeline: 6064 with computable gaps
+Manuscript: 5,775
+High-discrepancy: 381 (6.3%)
+Manuscript: 697 (12.1%)
+
+HYPOTHESIS RESULTS
+----------------------------------------
+H1 (some signals beat random): SUPPORTED
+  Winners: value_change/5%, value_change/15%, value_change/25%, neighbourhood_sale_gap/5%, neighbourhood_sale_gap/15%, neighbourhood_sale_gap/25%, combined/5%, combined/15%, combined/25%, learned/5%, learned/15%, learned/25%, lowest_value/5%, lowest_value/15%, lowest_value/25%
+  Manuscript: SUPPORTED (value_change, neighbourhood_sale_gap, learned, combined)
+
+H2 (neighbourhood > parcel gap): SUPPORTED (17.1% vs 4.4%)
+  Manuscript: NOT SUPPORTED (20.9% vs 10.9%, but parcel gap is not better than random)
+
+H3 (combined > any single signal): NOT SUPPORTED (9.5% vs 17.1% [neighbourhood_sale_gap])
+  Manuscript: NOT SUPPORTED
+
+RQ4 (targeted vs lowest_value benchmark): MIXED — neighbourhood_sale_gap, learned beat benchmark
+  Manuscript: NEGATIVE (no targeted strategy exceeds lowest-value at any budget)
+
+VERDICT SUMMARY (countywide)
+----------------------------------------
+Strategy                             5%      15%      25%
+------------------------------------------------------------
+value_change                     BETTER   BETTER   BETTER
+parcel_sale_gap                    n.d.     n.d.     n.d.
+neighbourhood_sale_gap           BETTER   BETTER   BETTER
+low_comparable_support             n.d.     n.d.     n.d.
+stage_disagreement                 n.d.     n.d.     n.d.
+combined                         BETTER   BETTER   BETTER
+learned                          BETTER   BETTER   BETTER
+lowest_value                     BETTER   BETTER   BETTER
+
+Manuscript verdicts
+value_change                     BETTER   BETTER   BETTER
+parcel_sale_gap                    n.d.     n.d.     n.d.
+neighbourhood_sale_gap           BETTER   BETTER   BETTER
+low_comparable_support             n.d.     n.d.     n.d.
+stage_disagreement                 n.d.     n.d.     n.d.
+combined                           n.d.   BETTER   BETTER
+learned                          BETTER   BETTER   BETTER
+lowest_value                     BETTER   BETTER   BETTER
