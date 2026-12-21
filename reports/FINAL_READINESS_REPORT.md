@@ -1,6 +1,6 @@
 # TRACE-HR 2026 — Final Corrected Readiness Report
 
-**Date:** 20 December 2026  
+**Date:** 21 December 2026 (updated)  
 **Target:** IAMOT 2027 (deadline 30 December 2026)  
 **Branch:** `corrections/scientific-consistency-2026-12-20`
 
@@ -38,14 +38,18 @@
 
 ---
 
-## 2. Corrections Applied in This Pass
+## 2. Corrections Applied Across All Passes
 
-1. **Hypothesis agreement claims**: All five documents corrected from "3/4" or "all four" to "2/4 hypothesis-level conclusions match (H1 and H3)"
-2. **Validation tiers distinguished**: Verdict-cell agreement (23/24 = 95.8%) now clearly separated from hypothesis-level agreement (2/4 = 50%) in all documentation
-3. **Figure captions**: All six captions (Figs 1–3 × 2 versions) now disclose proxy data basis with cross-reference to Limitations section
-4. **LaTeX compilation**: Both AUTHOR and BLIND versions compile to PDF (21 pages, 0 errors) with added `array`, `calc` packages and Unicode fixes
+1. **Hypothesis agreement claims**: All documents corrected from "3/4" or "all four" to "2/4 hypothesis-level conclusions match (H1 and H3)"
+2. **Validation tiers distinguished**: Verdict-cell agreement (23/24 = 95.8%) clearly separated from hypothesis-level agreement (2/4 = 50%) in all documentation
+3. **Figure captions**: All six captions (Figs 1–3 × 2 versions) disclose proxy data basis with cross-reference to Limitations section
+4. **LaTeX compilation**: Both AUTHOR and BLIND versions compile to PDF (21 pages, 0 errors) with `array`, `calc` packages and Unicode fixes
 5. **`\label{sec:limitations}`**: Added to both .tex files so figure caption cross-references resolve
-6. **SHA-256 checksums**: Recalculated for all deliverables after corrections
+6. **Placeholder citation removed**: "citation to the author's earlier study" in Section 4.2 replaced with inline reference to the 2019–2020 demonstration (no bibliographic record existed)
+7. **Identity handling verified**: AUTHOR has full author info; BLIND has no identity leaks (grep-confirmed and PDF-inspected)
+8. **PMI/CMAA verified**: Neither professional membership appears in the manuscript
+9. **AI-use declaration verified**: Accurate description of Claude/Anthropic usage
+10. **SHA-256 checksums**: Recalculated for all deliverables after final corrections
 
 ---
 
@@ -69,7 +73,7 @@
 
 | Requirement | Status | Detail |
 |-------------|--------|--------|
-| LNCS format | ✅ GREEN | Both versions compile, 21 pages |
+| LNCS format | ✅ GREEN | Both versions compile, 21 pages; ~6,431 words within IAMOT's 6,000–8,000 word limit |
 | Double-blind compliance | ✅ GREEN | No author info in BLIND version |
 | Proxy limitation disclosed | ✅ GREEN | In manuscript text, Limitations section, and all figure captions |
 | Declarations complete | ✅ GREEN | Funding, competing interests, ethics, AI use, data/code availability |
@@ -83,14 +87,19 @@
 
 The manuscript correctly discloses the proxy limitation, accurately states that 2 of 4 hypothesis-level conclusions match, and presents the proxy analysis as what it is: an independent replication using publicly available mailed values as a proxy for the assessor's internal model values. All scientific claims are supported by the evidence presented, with divergences transparently attributed to the proxy limitation.
 
+### IAMOT 2027 Format Note
+
+The IAMOT 2027 website (iamot2027.com) links a Word template and specifies 6,000–8,000 words. IAMOT 2024 used Springer LNCS format. Our LNCS-formatted manuscript is ~6,431 words (within range). The author should verify whether IAMOT 2027 accepts LNCS format or requires conversion to their Word template. If the Word template is mandatory, the content can be transferred; the LNCS compilation remains valid for archival purposes.
+
 ---
 
 ## 5. Remaining Steps (Author Action Required)
 
-1. **Review corrections branch** at `corrections/scientific-consistency-2026-12-20`
-2. **Merge to main** when satisfied
-3. **Submit BLIND PDF** via IAMOT 2027 conference portal before 30 December 2026
-4. **Do not submit without reviewing** — author is responsible for final verification
+1. **Verify IAMOT 2027 format requirements**: Check whether LNCS or Word template is required; convert if needed
+2. **Review corrections branch** at `corrections/scientific-consistency-2026-12-20`
+3. **Merge to main** when satisfied
+4. **Submit BLIND PDF** via IAMOT 2027 conference portal before 31 December 2026
+5. **Do not submit without reviewing** — author is responsible for final verification
 
 ---
 
