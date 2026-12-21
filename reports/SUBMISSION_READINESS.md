@@ -53,7 +53,8 @@
 |-------|--------|-------|
 | Pre-registration integrity | GREEN | Temporal separation maintained |
 | Data provenance | GREEN | All from Cook County open data |
-| Pipeline reproduces conclusions | GREEN (23/24 cells) | H1, H3, RQ4 match; H2 differs due to proxy |
+| Verdict-cell agreement | GREEN (23/24 cells) | 95.8% strategy-budget cell match |
+| Hypothesis-level agreement | AMBER (2/4 hypotheses) | H1, H3 match; H2 and RQ4 differ due to proxy |
 | Proxy limitation disclosed | GREEN | Mailed vs model values documented |
 | No fabricated data | GREEN | All outputs from pipeline execution |
 | No overstated claims | GREEN | Manuscript does not claim full reproduction |
@@ -73,7 +74,7 @@
 
 ## Overall Assessment
 
-### GREEN — Submission-ready, pending author compilation and portal submission
+### AMBER — Near submission-ready, pending LaTeX compilation verification, figure caption corrections, and portal submission
 
 The manuscript is complete with:
 - Full LNCS-formatted LaTeX source (author-identified and double-blind versions)
