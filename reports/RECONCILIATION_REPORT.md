@@ -2,7 +2,7 @@
 
 **Paper:** TRACE-HR 2026  
 **Date:** 20 December 2026  
-**Pipeline commit:** To be assigned on final push
+**Pipeline commit:** `3e1b60b` (branch `corrections/scientific-consistency-2026-12-20`)
 
 ## Summary
 

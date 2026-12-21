@@ -1,7 +1,7 @@
 # TRACE-HR 2026 — Final Corrected Readiness Report
 
 **Date:** 21 December 2026 (updated)  
-**Target:** IAMOT 2027 (deadline 30 December 2026)  
+**Target:** IAMOT 2027 (deadline 31 December 2026)  
 **Branch:** `corrections/scientific-consistency-2026-12-20`
 
 ---
@@ -87,9 +87,9 @@
 
 The manuscript correctly discloses the proxy limitation, accurately states that 2 of 4 hypothesis-level conclusions match, and presents the proxy analysis as what it is: an independent replication using publicly available mailed values as a proxy for the assessor's internal model values. All scientific claims are supported by the evidence presented, with divergences transparently attributed to the proxy limitation.
 
-### IAMOT 2027 Format Note
+### IAMOT 2027 Format — Author Action Required
 
-The IAMOT 2027 website (iamot2027.com) links a Word template and specifies 6,000–8,000 words. IAMOT 2024 used Springer LNCS format. Our LNCS-formatted manuscript is ~6,431 words (within range). The author should verify whether IAMOT 2027 accepts LNCS format or requires conversion to their Word template. If the Word template is mandatory, the content can be transferred; the LNCS compilation remains valid for archival purposes.
+The IAMOT 2027 registration page (iamot2027.com/registration) specifies 6,000–8,000 words and links an "IAMOT2027 Full Paper Template & Instructions.docx" Word template. **No LNCS requirement is stated on the IAMOT 2027 website.** (IAMOT 2024 used LNCS; IAMOT 2027 appears to use its own template.) The current LNCS manuscript is ~6,431 words (within range). The author should download the Word template, verify requirements, and convert if necessary. The LNCS compilation remains valid for archival purposes.
 
 ---
 
