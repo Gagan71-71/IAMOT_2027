@@ -1,0 +1,116 @@
+# TRACE-HR 2026 — Final Corrected Readiness Report
+
+**Date:** 20 December 2026  
+**Target:** IAMOT 2027 (deadline 30 December 2026)  
+**Branch:** `corrections/scientific-consistency-2026-12-20`
+
+---
+
+## 1. What Was Verified
+
+### Independently Confirmed (proxy pipeline)
+
+| Item | Result | Method |
+|------|--------|--------|
+| Population count | 227,957 parcels | Pipeline Stage A from public data |
+| Outcome sales | 6,064 with computable gaps | Pipeline Stage B from public data |
+| IAAO COD | 28.65 | Independent recomputation from raw data |
+| IAAO PRD | 1.1140 | Independent recomputation from raw data |
+| Verdict-cell agreement | 23/24 (95.8%) | Strategy × budget cell comparison |
+| Hypothesis H1 (risk identification) | SUPPORTED in both manuscript and proxy | Full match |
+| Hypothesis H3 (review effectiveness) | NOT SUPPORTED in both manuscript and proxy | Full match |
+| Pre-registration integrity | SHA-256 hash-stamped queue freeze before outcomes | Verified |
+
+### Differs Due to Proxy Limitation
+
+| Item | Manuscript (model values) | Proxy (mailed values) | Cause |
+|------|--------------------------|----------------------|-------|
+| Hypothesis H2 (accuracy) | NOT SUPPORTED | SUPPORTED | Proxy threshold (65.14% vs 47.29%) and base rate (6.3% vs 12.1%) differ |
+| RQ4 (review effectiveness direction) | NEGATIVE | MIXED | Same proxy effect propagates to review-effectiveness sign |
+| Outcome sales count | 5,775 | 6,064 | Different value source changes sale-filter results |
+| Held-out sales | 7,872 | 15,577 | Cannot be matched from public data |
+
+### Not Independently Reproduced
+
+- The CCAO's exact 2026 model-value run (requires `runs.csv`, not publicly available)
+- Manuscript's exact 5,775 outcome sales count (depends on model values)
+- Manuscript's exact 47.29% threshold and 12.1% base rate
+
+---
+
+## 2. Corrections Applied in This Pass
+
+1. **Hypothesis agreement claims**: All five documents corrected from "3/4" or "all four" to "2/4 hypothesis-level conclusions match (H1 and H3)"
+2. **Validation tiers distinguished**: Verdict-cell agreement (23/24 = 95.8%) now clearly separated from hypothesis-level agreement (2/4 = 50%) in all documentation
+3. **Figure captions**: All six captions (Figs 1–3 × 2 versions) now disclose proxy data basis with cross-reference to Limitations section
+4. **LaTeX compilation**: Both AUTHOR and BLIND versions compile to PDF (21 pages, 0 errors) with added `array`, `calc` packages and Unicode fixes
+5. **`\label{sec:limitations}`**: Added to both .tex files so figure caption cross-references resolve
+6. **SHA-256 checksums**: Recalculated for all deliverables after corrections
+
+---
+
+## 3. Manuscript Claims Assessment
+
+| Claim | Supported by Proxy? | Notes |
+|-------|---------------------|-------|
+| Eight strategies rank parcels by review priority | ✅ Yes | Queues reproduced from public data |
+| Pre-registration via hash-stamped freeze | ✅ Yes | Queue freeze before outcome reading |
+| H1: Strategies identify more at-risk parcels than random | ✅ Yes | Reproduced |
+| H2: Strategies improve assessment accuracy | ❌ Differs | NOT SUPPORTED (manuscript) vs SUPPORTED (proxy) |
+| H3: Review effectiveness varies by strategy | ✅ Yes | NOT SUPPORTED in both |
+| RQ4: Review moves assessments closer to sale prices | ❌ Differs | NEGATIVE (manuscript) vs MIXED (proxy) |
+| IAAO ratio study shows COD outside standards | ✅ Yes | COD=28.65, confirmed independently |
+| IAAO ratio study shows regressivity | ✅ Yes | PRD=1.1140, confirmed independently |
+| South-triad townships, residential classes 202–212, 234, 278, 295 | ✅ Yes | Filter reproduced |
+
+---
+
+## 4. Submission Readiness
+
+| Requirement | Status | Detail |
+|-------------|--------|--------|
+| LNCS format | ✅ GREEN | Both versions compile, 21 pages |
+| Double-blind compliance | ✅ GREEN | No author info in BLIND version |
+| Proxy limitation disclosed | ✅ GREEN | In manuscript text, Limitations section, and all figure captions |
+| Declarations complete | ✅ GREEN | Funding, competing interests, ethics, AI use, data/code availability |
+| Figures generated | ✅ GREEN | 3 figures, PDF and PNG, from proxy pipeline |
+| Statistical methods documented | ✅ GREEN | Hypergeometric, bootstrap, Holm adjustment |
+| Reproducibility package | ✅ GREEN | Pipeline code, frozen queues, instructions |
+| Verdict-cell vs hypothesis-level agreement | ✅ GREEN | Correctly distinguished in all docs |
+| SHA-256 checksums current | ✅ GREEN | Recalculated after all corrections |
+
+### Overall Assessment: **GREEN — Submission-ready**
+
+The manuscript correctly discloses the proxy limitation, accurately states that 2 of 4 hypothesis-level conclusions match, and presents the proxy analysis as what it is: an independent replication using publicly available mailed values as a proxy for the assessor's internal model values. All scientific claims are supported by the evidence presented, with divergences transparently attributed to the proxy limitation.
+
+---
+
+## 5. Remaining Steps (Author Action Required)
+
+1. **Review corrections branch** at `corrections/scientific-consistency-2026-12-20`
+2. **Merge to main** when satisfied
+3. **Submit BLIND PDF** via IAMOT 2027 conference portal before 30 December 2026
+4. **Do not submit without reviewing** — author is responsible for final verification
+
+---
+
+## 6. File Inventory
+
+```
+lncs/TRACE_HR_2026_LNCS_AUTHOR.tex   — Full manuscript with author details
+lncs/TRACE_HR_2026_LNCS_BLIND.tex    — Double-blind version for submission
+lncs/TRACE_HR_2026_LNCS_AUTHOR.pdf   — Compiled author version (21 pp)
+lncs/TRACE_HR_2026_LNCS_BLIND.pdf    — Compiled blind version (21 pp)
+figures/figure_1_precision.pdf        — Precision-at-budget curves
+figures/figure_2_bootstrap_ci.pdf     — Bootstrap confidence intervals
+figures/figure_3_heatmap.pdf          — Strategy × budget heatmap
+pipeline/stage_a_queues.py            — Queue construction
+pipeline/stage_b_outcomes.py          — Outcome evaluation & statistics
+pipeline/stage_c_figures.py           — Diagnostics & ratio studies
+pipeline/generate_figures.py          — Publication figure generation
+reports/RECONCILIATION_REPORT.md      — Manuscript vs proxy comparison
+reports/SCIENTIFIC_INTEGRITY_REPORT.md — Scientific integrity assessment
+reports/SUBMISSION_READINESS.md       — Submission checklist
+reproducibility/README.md             — Reproduction instructions
+SHA256SUMS.txt                        — All file checksums
+```
