@@ -1,0 +1,31 @@
+Public agencies increasingly pair automated valuation models with
+limited human review, but rarely test how cases should be chosen for
+that review. We study the allocation problem in residential property
+assessment using the Cook County Assessor's 2026 South-triad model run.
+We built eight review queues from information available before the 2026
+review-selection date: five lagged risk signals, a combined score, a
+learned expected-gap model, and a lowest-value-first benchmark. We froze
+the queues and outcome thresholds with cryptographic hashes before
+reading any 2026 outcome. We then scored them against 5,775 arm's-length
+2026 sales and the 2026 mailed, certified and appeal records for 228,556
+parcels.
+
+Four strategies found large percentage gaps between the model value and
+the 2026 sale price at two to three and a half times the random rate of
+12.1\%: the combined score, value change, the neighbourhood sale gap and
+the learned model. None outperformed simply reviewing the lowest-valued
+homes first. The gaps concentrate in the cheapest homes, which the model
+values well above their sale prices (price-related bias of -0.32). The
+leading queues therefore select a vertical-equity problem rather than
+idiosyncratic errors. Measured in dollars, their advantage disappears
+and the value benchmark falls below random. An exploratory
+expected-dollar-gap score reverses the ranking. Within value tiers, the
+signals still carry information.
+
+Public records cannot identify the effect of human review. They contain
+no review selections, and 41\% of mailed values differ from the model in
+a regular stepped pattern. A regression-discontinuity analysis at the
+Assessor's model-review flags shows a modest rise in value changes and
+no detectable accuracy effect. We conclude that the choice of objective,
+percentage or dollars, decides who receives human attention.
+Review-allocation policies should state that choice explicitly.
