@@ -1,105 +1,34 @@
-# IAMOT 2027 Submission Readiness Assessment
+# TRACE-HR 2026 - Submission Readiness
 
-**Paper:** TRACE-HR 2026 — Targeted Human Review of Automated Property Assessments  
-**Author:** Gagan Athresh Kalavathi Nanjunda Jetty  
-**Conference:** IAMOT 2027 (36th International Association for Management of Technology)  
-**Deadline:** 31 December 2026  
-**Date of assessment:** 21 December 2026 (updated)  
-**Repository:** https://github.com/Gagan71-71/IAMOT_2027  
-**Branch:** `corrections/scientific-consistency-2026-12-20`
+**Updated:** 26 December 2026  **Deadline:** 31 December 2026  **Branch:** `corrections/scientific-consistency-2026-12-20`
+**Overall: AMBER - formatted in the official IAMOT template, but 18 pages against a 12-page limit.**
 
----
+## Current deliverables (`submission/IAMOT_2027_FINAL/`)
 
-## Deliverable Status
+| Item | Status | Notes |
+|---|---|---|
+| Author DOCX / PDF | Built | 18 pages |
+| Blind DOCX / PDF | Built | 18 pages; identity audit clean |
+| Official template used | PASS | A4, template margins and styles |
+| 12-page maximum | **FAIL** | 18 pages; cuts need author judgement |
+| Abstract 150-250 words | PASS | 236 words (original 282 words kept in `manuscript/source/`) |
+| 3-5 keywords | PASS | 5 |
+| Disclosure of Interests / Acknowledgments / AI use | PASS | Present |
+| Figures >= 300 dpi, captions below; tables captions above | PASS | Inspected on rendered pages |
+| Mailed-value proxy disclosure | PASS | All three figure captions and Limitations |
+| EasyChair submission | NOT DONE | Author action |
 
-| # | Deliverable | File | Status |
-|---|------------|------|--------|
-| 1 | Anonymised LNCS .tex | `lncs/TRACE_HR_2026_LNCS_BLIND.tex` | GREEN |
-| 2 | Author-identified LNCS .tex | `lncs/TRACE_HR_2026_LNCS_AUTHOR.tex` | GREEN |
-| 3 | Compiled blind PDF | `lncs/TRACE_HR_2026_LNCS_BLIND.pdf` | GREEN (21 pp, 0 errors) |
-| 4 | Compiled author PDF | `lncs/TRACE_HR_2026_LNCS_AUTHOR.pdf` | GREEN (21 pp, 0 errors) |
-| 5 | Corrected manuscript (.docx) | `manuscript/TRACE_HR_2026_MANUSCRIPT_CORRECTED.docx` | GREEN |
-| 6 | Original full manuscript (.docx) | `manuscript/TRACE_HR_2026_MANUSCRIPT_FULL.docx` | GREEN |
-| 7 | Blinded manuscript (.pdf) | `manuscript/TRACE_HR_2026_MANUSCRIPT_BLINDED.pdf` | GREEN |
-| 8 | Figure 1 — Precision plot | `figures/figure_1_precision.pdf` | GREEN |
-| 9 | Figure 2 — Bootstrap CIs | `figures/figure_2_bootstrap_ci.pdf` | GREEN |
-| 10 | Figure 3 — Heatmap | `figures/figure_3_heatmap.pdf` | GREEN |
-| 11 | Pipeline Stage A | `pipeline/stage_a_queues.py` | GREEN |
-| 12 | Pipeline Stage B | `pipeline/stage_b_outcomes.py` | GREEN |
-| 13 | Pipeline Stage C | `pipeline/stage_c_figures.py` | GREEN |
-| 14 | Figure generation | `pipeline/generate_figures.py` | GREEN |
-| 15 | Pipeline results | `pipeline/stage_b_results.csv` | GREEN |
-| 16 | Diagnostics | `pipeline/stage_c_diagnostics.txt` | GREEN |
-| 17 | Pipeline README | `pipeline/README.md` | GREEN |
-| 18 | Reconciliation report | `reports/RECONCILIATION_REPORT.md` | GREEN |
-| 19 | Integrity report | `reports/SCIENTIFIC_INTEGRITY_REPORT.md` | GREEN |
-| 20 | SHA-256 checksums | `SHA256SUMS.txt` | GREEN |
-| 21 | Reference audit | `review/reference_audit.md` | GREEN |
-| 22 | Manuscript corrections log | `manuscript/MANUSCRIPT_CORRECTIONS.md` | GREEN |
+Historical (not for submission): the 21-page LNCS PDFs in `lncs/`, the Word files `manuscript/TRACE_HR_2026_MANUSCRIPT_*.docx`.
 
-## Format Compliance
+## Scientific consistency
 
-| Requirement | Status | Notes |
-|------------|--------|-------|
-| Springer LNCS format (`llncs` class) | GREEN | `\documentclass[runningheads]{llncs}` |
-| Author block (identified version) | GREEN | Full name, affiliation, email |
-| Double-blind (anonymised version) | GREEN | All identifying info removed; grep-verified |
-| Section hierarchy | GREEN | `\section` / `\subsection` properly nested |
-| Figures as PDF | GREEN | All 3 figures as vector PDF |
-| Figure environments with captions/labels | GREEN | Proxy limitation disclosed in all 6 captions |
-| Required packages | GREEN | longtable, booktabs, graphicx, array, calc |
-| Declarations section | GREEN | Data, code, ethics, funding, competing interests, AI-use, author contribution |
-| Word count | GREEN | ~6,431 words (within IAMOT's 6,000–8,000 range) |
-| LaTeX compilation | GREEN | Both versions compile to 21-page PDF, 0 errors |
+23 of 24 verdict cells match; 2 of 4 hypothesis-level conclusions match (H1, H3 match; H2, RQ4 differ under the mailed-value proxy). The paper's results are unchanged. The pipeline is not an exact replication of the model-value analysis. Nothing in the manuscript claims the pre-registration was publicly registered or that human review improves assessments.
 
-## Scientific Rigour
+## Conflicts and decisions for the author
 
-| Check | Status | Notes |
-|-------|--------|-------|
-| Pre-registration integrity | GREEN | Temporal separation maintained |
-| Data provenance | GREEN | All from Cook County open data |
-| Verdict-cell agreement | GREEN (23/24 cells) | 95.8% strategy-budget cell match |
-| Hypothesis-level agreement | AMBER (2/4 hypotheses) | H1, H3 match; H2 and RQ4 differ due to proxy |
-| Proxy limitation disclosed | GREEN | Mailed vs model values documented in text, Limitations section, and all figure captions |
-| No fabricated data | GREEN | All outputs from pipeline execution |
-| No overstated claims | GREEN | Manuscript does not claim full reproduction |
-| AI-use disclosed | GREEN | Accurate statement in declarations |
-| Conflicts disclosed | GREEN | No conflicts declared |
-| Placeholder citation | GREEN | Removed; inline reference to 2019–2020 demonstration |
-| Identity handling | GREEN | BLIND version grep-verified clean |
+1. 12-page limit vs about 6,700 words (website 6,000-8,000 words; CFP "approx. 6,000 words in 12 pages").
+2. Abstract length: template 150-250, website/CFP 250-500.
+3. Title differs between the Word ("Who Gets a Second Look?...") and LaTeX sources; the LaTeX title is used.
+4. Template says "by 15 November"; CFP and website say 31 December 2026, which is used.
 
-## IAMOT 2027 Format — Author Action Required
-
-The IAMOT 2027 registration page (iamot2027.com/registration) specifies 6,000–8,000 words and links an "IAMOT2027 Full Paper Template & Instructions.docx" Word template. **No LNCS requirement is stated.** The current LNCS manuscript is within word limits. The author should download the Word template, verify format requirements, and convert if necessary.
-
-## Items Requiring Author Action
-
-| # | Item | Priority |
-|---|------|----------|
-| 1 | **Verify IAMOT 2027 format** — download Word template from iamot2027.com/registration; convert from LNCS if required | HIGH |
-| 2 | **Review corrections branch** — `corrections/scientific-consistency-2026-12-20` | HIGH |
-| 3 | **Merge to main** when satisfied | HIGH |
-| 4 | **Submit BLIND PDF** via EasyChair before 31 December 2026 | HIGH |
-| 5 | **Conference registration** when acceptance notification received | MEDIUM |
-
-## Overall Assessment
-
-### GREEN — Submission-ready, pending author format verification and portal submission
-
-The manuscript is complete with all corrections applied:
-- Full LNCS-formatted LaTeX source (author-identified and double-blind versions), both compiled to 21-page PDFs
-- All three publication-quality figures with proxy limitation disclosed in captions
-- Complete reproduction pipeline with documentation
-- Transparent disclosure of proxy limitation throughout
-- Correctly distinguished verdict-cell agreement (23/24) from hypothesis-level agreement (2/4)
-- All required declarations filled and verified
-- SHA-256 integrity verification current
-- No identity leaks in BLIND version
-- No placeholder citations remaining
-
-The primary remaining steps are author-side: verifying IAMOT 2027 format requirements (Word template vs LNCS), and submitting through EasyChair.
-
----
-
-**Branch:** `corrections/scientific-consistency-2026-12-20`  
-**HEAD commit:** `3e1b60b` — fix: final closeout — placeholder citation, identity audit, checksums
+Full detail: `reports/IAMOT_TEMPLATE_COMPLIANCE_AND_DOCX_COMPARISON.md` and `submission/IAMOT_2027_FINAL/FINAL_SUBMISSION_AUDIT.md`.

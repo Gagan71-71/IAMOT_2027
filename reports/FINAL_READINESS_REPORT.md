@@ -1,5 +1,8 @@
 # TRACE-HR 2026 — Final Corrected Readiness Report
 
+> **Update, 26 December 2026.** The LNCS layout described below is historical. The submission format is the official IAMOT 2027 Word template; the current deliverables are in `submission/IAMOT_2027_FINAL/` (18 pages vs the 12-page limit, not yet compliant). See `reports/SUBMISSION_READINESS.md` and `reports/IAMOT_TEMPLATE_COMPLIANCE_AND_DOCX_COMPARISON.md`. The scientific findings in this report are unchanged.
+
+
 **Date:** 21 December 2026 (updated)  
 **Target:** IAMOT 2027 (deadline 31 December 2026)  
 **Branch:** `corrections/scientific-consistency-2026-12-20`
@@ -73,7 +76,7 @@
 
 | Requirement | Status | Detail |
 |-------------|--------|--------|
-| LNCS format | ✅ GREEN | Both versions compile, 21 pages; ~6,431 words within IAMOT's 6,000–8,000 word limit |
+| LNCS format (historical) | ✅ GREEN | Both versions compile, 21 pages; ~6,431 words within IAMOT's 6,000–8,000 word limit |
 | Double-blind compliance | ✅ GREEN | No author info in BLIND version |
 | Proxy limitation disclosed | ✅ GREEN | In manuscript text, Limitations section, and all figure captions |
 | Declarations complete | ✅ GREEN | Funding, competing interests, ethics, AI use, data/code availability |

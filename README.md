@@ -1,78 +1,49 @@
-# TRACE-HR 2026 — IAMOT 2027 Submission Package
+# TRACE-HR 2026 — IAMOT 2027 submission repository
 
-**Paper:** "Who Gets a Second Look? A Pre-Registered 2026 Test of Targeted Human Review for Algorithmic Property Assessment"
+**Paper:** Targeted Human Review of Automated Property Assessments: A Pre-Registered Test of Review-Allocation Strategies for Cook County's 2026 Residential Model
+**Conference:** 36th IAMOT, University of Miami, 17-22 April 2027
+**Full-paper deadline:** 31 December 2026 (EasyChair). The "15 November" in the Word template is outdated.
+**Required format:** official IAMOT 2027 Word template, A4, **maximum 12 pages**, double-blind review.
+**Working branch:** `corrections/scientific-consistency-2026-12-20`
 
-**Conference:** IAMOT 2027 (36th International Association for Management of Technology)  
-**Venue:** University of Miami, April 17–22, 2027  
-**Submission deadline:** 31 December 2026 (via EasyChair)  
-**Branch:** `corrections/scientific-consistency-2026-12-20`
+## Status (26 December 2026)
 
-## Repository structure
+- Author and blind manuscripts exist as editable DOCX plus PDF in the official template: `submission/IAMOT_2027_FINAL/`.
+- **They run 18 pages, not 12.** The limit is not met; reaching it needs author decisions on cuts (plan in `reports/IAMOT_TEMPLATE_COMPLIANCE_AND_DOCX_COMPARISON.md`).
+- The paper has not been submitted through EasyChair and no fees have been paid.
 
-```
-├── lncs/
-│   ├── TRACE_HR_2026_LNCS.tex                  # Base LaTeX source
-│   ├── TRACE_HR_2026_LNCS_AUTHOR.tex           # Author-identified version
-│   ├── TRACE_HR_2026_LNCS_AUTHOR.pdf           # Compiled author PDF (21 pp)
-│   ├── TRACE_HR_2026_LNCS_BLIND.tex            # Double-blind version
-│   └── TRACE_HR_2026_LNCS_BLIND.pdf            # Compiled blind PDF (21 pp)
-├── manuscript/
-│   ├── TRACE_HR_2026_MANUSCRIPT_FULL.docx       # Original full manuscript
-│   ├── TRACE_HR_2026_MANUSCRIPT_CORRECTED.docx  # Corrected manuscript
-│   ├── TRACE_HR_2026_MANUSCRIPT_BLINDED.pdf     # Blinded PDF
-│   ├── TRACE_HR_2026_LNCS.tex                   # LaTeX copy
-│   └── MANUSCRIPT_CORRECTIONS.md                # Corrections log
-├── figures/
-│   ├── figure_1_precision.{pdf,png}             # Precision-at-budget curves
-│   ├── figure_2_bootstrap_ci.{pdf,png}          # Bootstrap confidence intervals
-│   └── figure_3_heatmap.{pdf,png}               # Strategy × budget heatmap
-├── pipeline/
-│   ├── stage_a_queues.py                        # Queue construction (228K parcels)
-│   ├── stage_b_outcomes.py                      # Outcome evaluation & statistics
-│   ├── stage_b_results.csv                      # Stage B outputs
-│   ├── stage_c_diagnostics.txt                  # IAAO ratio study outputs
-│   ├── stage_c_figures.py                       # Diagnostics & ratio studies
-│   ├── generate_figures.py                      # Publication figure generation
-│   ├── figure_data.json                         # Data for figure generation
-│   └── README.md                                # Pipeline instructions
-├── reproducibility/
-│   ├── stage_a_queues.py                        # Frozen reproduction scripts
-│   ├── stage_b_outcomes.py
-│   ├── stage_c_figures.py
-│   ├── generate_figures.py
-│   └── README.md                                # Reproduction instructions
-├── reports/
-│   ├── FINAL_READINESS_REPORT.md                # Submission readiness (GREEN)
-│   ├── RECONCILIATION_REPORT.md                 # Manuscript vs proxy comparison
-│   ├── SCIENTIFIC_INTEGRITY_REPORT.md           # Scientific integrity assessment
-│   └── SUBMISSION_READINESS.md                  # Deliverable checklist
-├── review/
-│   ├── reference_audit.md                       # DOI verification (15 refs)
-│   └── proofread_and_drafts.md                  # Proofread findings
-├── SHA256SUMS.txt                               # File integrity checksums
-├── SUBMISSION_CHECKLIST.md                       # Author action checklist
-└── README.md
-```
+## Where things are
 
-## Key results
+| Folder | Contents | Status |
+|---|---|---|
+| `submission/IAMOT_2027_FINAL/` | Final DOCX/PDF (author and blind), audit, checksums | **Current deliverables** |
+| `conference_materials/` | Official template and CFP, unmodified | Reference |
+| `manuscript/source/` | Body text, abstracts and the DOCX build script | Source of the Word files |
+| `manuscript/` (top level) | Earlier Word manuscripts (`FULL`, `CORRECTED`), correction log | Historical |
+| `lncs/` | LaTeX/LNCS author and blind manuscripts and 21-page PDFs | Historical, not for submission |
+| `figures/` | Figures 1-3 (PDF and PNG) | Used by both formats |
+| `pipeline/`, `reproducibility/` | Public-data proxy pipeline and frozen reproduction scripts | Research code |
+| `reports/` | Readiness, reconciliation, integrity and template-compliance reports | Current |
+| `review/` | Reference and proofreading audits | Historical |
+| `SHA256SUMS.txt` | Checksums of repository files listed in it | Repo-wide |
 
-- **Verdict-cell agreement:** 23 of 24 strategy × budget cells match (95.8%)
-- **Hypothesis-level agreement:** 2 of 4 (H1 and H3 match; H2 and RQ4 differ due to proxy limitation)
-- **IAAO ratio study:** COD = 28.65, PRD = 1.1140 (both outside IAAO standards)
-- **Word count:** ~6,431 (within IAMOT's 6,000–8,000 range)
+No raw data, parcel extracts or credentials are in the repository; the study uses Cook County open data (see the manuscript's Data availability statement).
+
+## Key results (unchanged by the format work)
+
+- Verdict-cell agreement between the manuscript and the proxy pipeline: **23 of 24** strategy x budget cells (95.8%).
+- Hypothesis-level agreement: **2 of 4** (H1 and H3 match; H2 and RQ4 differ). These are different metrics and must not be conflated.
+- IAAO ratio study on the proxy data: COD 28.65, PRD 1.1140, both outside IAAO standards.
 
 ## Proxy limitation
 
-The reproduction pipeline uses **mailed values** as a proxy for **model values** because the CCAO model reproduction requires `runs.csv`, which is not publicly available. This proxy shifts thresholds and base rates and changes 2 of 4 hypothesis-level conclusions. The limitation is disclosed in the manuscript text, the Limitations section, and all figure captions. See `reports/RECONCILIATION_REPORT.md` for full details.
+The public pipeline uses **mailed values** as a stand-in for **model values**, because reproducing the CCAO model run needs `runs.csv`, which is not public. The pipeline is therefore not an exact replication of the model-value analysis in the paper. It shifts thresholds and base rates and changes two hypothesis-level conclusions. The paper discloses this in the figure captions and the Limitations section; see `reports/RECONCILIATION_REPORT.md`.
 
-## IAMOT 2027 format requirements
+## Remaining author decisions and actions
 
-**Status: Author verification required.** The IAMOT 2027 registration page (iamot2027.com/registration) specifies 6,000–8,000 words and links an "IAMOT2027 Full Paper Template & Instructions.docx" Word template. No LNCS requirement is stated. The current LNCS-formatted manuscript is within word limits (~6,431 words). The author should verify whether IAMOT 2027 accepts LNCS or requires conversion to the Word template.
+1. Decide the cuts to reach 12 pages, or confirm the limit with iamot@miami.edu.
+2. Resolve the title difference between the Word and LaTeX sources and the abstract-length conflict (template 150-250 vs website 250-500 words).
+3. Check the DOCX files in Microsoft Word.
+4. Upload the blind version through EasyChair before 31 December 2026; register an author by 14 February 2027.
 
-## Remaining author actions
-
-1. **Verify IAMOT 2027 format** — download Word template from iamot2027.com; convert from LNCS if required
-2. **Review corrections branch** — `corrections/scientific-consistency-2026-12-20`
-3. **Merge to main** when satisfied
-4. **Submit BLIND PDF** via EasyChair before 31 December 2026
-5. **Conference registration** when acceptance notification received
+See `SUBMISSION_CHECKLIST.md`.
