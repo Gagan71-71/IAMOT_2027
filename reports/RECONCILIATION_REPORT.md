@@ -1,14 +1,17 @@
 # Manuscript-to-Pipeline Reconciliation Report
 
+> **Update, 26 December 2026.** The LNCS layout described below is historical. The submission format is the official IAMOT 2027 Word template; the current deliverables are in `submission/IAMOT_2027_FINAL/` (18 pages vs the 12-page limit, not yet compliant). See `reports/SUBMISSION_READINESS.md` and `reports/IAMOT_TEMPLATE_COMPLIANCE_AND_DOCX_COMPARISON.md`. The scientific findings in this report are unchanged.
+
+
 **Paper:** TRACE-HR 2026  
 **Date:** 20 December 2026  
-**Pipeline commit:** To be assigned on final push
+**Pipeline commit:** `3e1b60b` (branch `corrections/scientific-consistency-2026-12-20`)
 
 ## Summary
 
 The reproduction pipeline uses **mailed values** as a proxy for **model values** because
 the CCAO model reproduction requires `runs.csv` (unavailable). This proxy shifts thresholds
-and base rates but preserves directional conclusions for all four hypotheses.
+and base rates and changes two of four hypothesis-level conclusions (H2 and RQ4).
 
 ## Population
 
@@ -69,8 +72,10 @@ found "not supported."
 
 ## Overall Assessment
 
-**AMBER** — The pipeline reproduces all directional conclusions except H2, which is
-explained by the documented proxy limitation (mailed vs model values). The proxy
-limitation is fully disclosed in the manuscript and diagnostics. No fabricated data
-or invented results. All deviations are traceable to the single methodological difference
-(mailed values as proxy for model values).
+**AMBER** — The pipeline reproduces 2 of 4 hypothesis-level conclusions (H1 and H3).
+Two hypotheses differ: H2 (NOT SUPPORTED → SUPPORTED) and RQ4 (NEGATIVE → MIXED).
+Both differences are explained by the documented proxy limitation (mailed vs model values).
+Verdict-cell agreement is 23/24 (95.8%), but verdict-cell agreement and hypothesis-level
+agreement are distinct validation claims. The proxy limitation is fully disclosed in the
+manuscript and diagnostics. No fabricated data or invented results. All deviations are
+traceable to the single methodological difference (mailed values as proxy for model values).

@@ -3,6 +3,8 @@
 \usepackage[T1]{fontenc}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage{array}
+\usepackage{calc}
 \usepackage{longtable}
 \usepackage{amsmath}
 \usepackage{url}
@@ -41,7 +43,7 @@ the 2026 sale price at two to three and a half times the random rate of
 12.1\%: the combined score, value change, the neighbourhood sale gap and
 the learned model. None outperformed simply reviewing the lowest-valued
 homes first. The gaps concentrate in the cheapest homes, which the model
-values well above their sale prices (price-related bias of −0.32). The
+values well above their sale prices (price-related bias of -0.32). The
 leading queues therefore select a vertical-equity problem rather than
 idiosyncratic errors. Measured in dollars, their advantage disappears
 and the value benchmark falls below random. An exploratory
@@ -262,7 +264,7 @@ about the third.
 
 \textbf{Why the scoring objective matters.} Write the model value as
 \emph{V} and the sale price as \emph{P}. The percentage gap is
-\textbar{}\emph{V} − \emph{P}\textbar{} / \emph{P}, and the dollar gap
+\textbar{}\emph{V} - \emph{P}\textbar{} / \emph{P}, and the dollar gap
 is that percentage multiplied by \emph{P}. A fixed percentage threshold
 therefore asks for a smaller dollar error on a cheap home than on an
 expensive one: at our 47.29\% threshold, a \$100,000 home qualifies with
@@ -366,9 +368,8 @@ the reproducible build rather than a third-party timestamp.
 
 \subsection{Strategies}
 
-The strategies follow an earlier demonstration on 2019--2020 data
-{[}citation to the author's earlier study{]}, re-dated to the 2026
-selection time (Table 1).
+The strategies follow an earlier demonstration on 2019--2020 data,
+re-dated to the 2026 selection time (Table 1).
 
 \textbf{Table 1. Review-allocation strategies (scores computed at the 30
 July 2026 selection time).}
@@ -596,7 +597,8 @@ disagreement is non-zero for 2,569.
 \centering
 \includegraphics[width=\textwidth]{../figures/figure_1_precision.pdf}
 \caption{Outcome 1 precision by budget, countywide design. The shaded
-band is the middle 95\% of 1,000 random draws.}
+band is the middle 95\% of 1,000 random draws. Figure generated from
+mailed-value proxy data (see Section~\ref{sec:limitations}).}
 \label{fig:precision}
 \end{figure}
 
@@ -670,9 +672,9 @@ fifth decile up, rates are below 5\%.
 
 Most high gaps are over-valuations: 86.5\% in the lowest quartile and
 91.5\% or more in the others. The model's ratio study shows strong
-regressivity: PRD 1.143 and PRB −0.315 (SE 0.012), far outside the IAAO
-ranges of 0.98--1.03 and ±0.05 (IAAO, 2013). Mailed values are slightly
-less regressive (PRD 1.120, PRB −0.217).
+regressivity: PRD 1.143 and PRB -0.315 (SE 0.012), far outside the IAAO
+ranges of 0.98--1.03 and $\pm$0.05 (IAAO, 2013). Mailed values are slightly
+less regressive (PRD 1.120, PRB -0.217).
 
 Explanation 3 cannot be excluded entirely, because the Assessor's own
 sale-validation flag is not published for 2026. The pattern persists,
@@ -712,7 +714,7 @@ value fixed:
 high-discrepancy rates range from 2.0\% (Orland) and 3.7\% (Lemont) to
 22.8\% (Thornton) and 25.5\% (Calumet). Across the eight townships, the
 rate is almost perfectly rank-correlated with low median value (Spearman
-−0.95) and with the model's COD (0.98). The township differences are
+-0.95) and with the model's COD (0.98). The township differences are
 largely the same vertical-equity gradient seen across townships.
 
 \textbf{Percentages versus dollars.} A given percentage gap is worth
@@ -770,7 +772,8 @@ so knowingly.
 \includegraphics[width=\textwidth]{../figures/figure_2_bootstrap_ci.pdf}
 \caption{Bootstrap confidence intervals for Outcome 1 precision at
 the 15\% budget, countywide design. Each bar spans the 2.5th to
-97.5th percentile of 1,000 neighbourhood-block bootstrap replicates.}
+97.5th percentile of 1,000 neighbourhood-block bootstrap replicates.
+Figure generated from mailed-value proxy data (see Section~\ref{sec:limitations}).}
 \label{fig:bootstrap}
 \end{figure}
 
@@ -857,7 +860,7 @@ neighbourhood-clustered errors, give:
   differs from the model jumps by 7.3, 7.5 and 7.2 percentage points at
   bandwidths of 2.5, 5 and 10 points (SE 4.4, 3.9 and 2.5).
 \item
-  \textbf{−5\% threshold.} Estimates are unstable: −1.8, +10.0 and +11.8
+  \textbf{-5\% threshold.} Estimates are unstable: -1.8, +10.0 and +11.8
   points (SE 4.7, 5.4 and 5.6).
 \item
   \textbf{Accuracy against 2026 sales.} No effect is detectable at
@@ -874,7 +877,8 @@ detect accuracy effects (Figure 3).
 \caption{Precision heatmap across all eight strategies, three budgets
 and two allocation designs. Darker cells indicate higher precision
 (greater share of flagged parcels with percentage gap above the
-pre-registered threshold).}
+pre-registered threshold). Figure generated from mailed-value proxy
+data (see Section~\ref{sec:limitations}).}
 \label{fig:heatmap}
 \end{figure}
 
@@ -1019,6 +1023,7 @@ weakness of the parcel-gap and stage signals, and the township results
 are specific to these eight townships and to 2026.
 
 \section{Limitations}
+\label{sec:limitations}
 
 \begin{itemize}
 \tightlist

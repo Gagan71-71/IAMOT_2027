@@ -26,7 +26,7 @@ All data sourced from Cook County open data portal (data.cookcountyil.org):
 ### 3.1 Proxy Limitation (CRITICAL)
 The pipeline uses **mailed values** as proxy for **model values**. The CCAO model reproduction (commit 39f112d8) requires `runs.csv` to generate model outputs; this file is not publicly available. The manuscript (para 145) reports that mailed values differ from rounded model values by >0.5% for 93,500 of 228,415 parcels (40.9%).
 
-**Impact:** Shifts threshold from 47.29% to 65.14% and base rate from 12.1% to 6.3%. Affects H2 directional conclusion. All other hypotheses match directionally.
+**Impact:** Shifts threshold from 47.29% to 65.14% and base rate from 12.1% to 6.3%. Affects H2 and RQ4 directional conclusions. H1 and H3 match directionally; H2 and RQ4 differ.
 
 **Manuscript disclosure:** Yes — the proxy limitation is documented.
 
@@ -77,8 +77,9 @@ data acquisition, and interpretation of results were performed by the author.
 
 ## 8. Overall Integrity Assessment
 
-**GREEN with AMBER caveats.** The research is methodologically sound with all limitations
-transparently disclosed. The proxy limitation (mailed vs model values) is the single most
-significant caveat; it affects quantitative thresholds but not the study's directional
-conclusions for 3 of 4 hypotheses. The 23/24 cell match in the verdict table demonstrates
-robust reproduction despite the proxy limitation.
+**AMBER.** The research is methodologically sound with all limitations transparently
+disclosed. The proxy limitation (mailed vs model values) is the single most significant
+caveat; it affects quantitative thresholds and changes 2 of 4 hypothesis-level conclusions
+(H2 and RQ4). The 23/24 cell match in the verdict table demonstrates robust reproduction
+at the strategy-budget level, but hypothesis-level agreement (2/4) and verdict-cell agreement
+(23/24) are distinct validation claims and should not be conflated.

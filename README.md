@@ -1,46 +1,49 @@
-# TRACE-HR 2026 — IAMOT 2027 Submission Package
+# TRACE-HR 2026 — IAMOT 2027 submission repository
 
-**Paper:** "Who Gets a Second Look? A Pre-Registered 2026 Test of Targeted Human Review for Algorithmic Property Assessment"
+**Paper:** Targeted Human Review of Automated Property Assessments: A Pre-Registered Test of Review-Allocation Strategies for Cook County's 2026 Residential Model
+**Conference:** 36th IAMOT, University of Miami, 17-22 April 2027
+**Full-paper deadline:** 31 December 2026 (EasyChair). The "15 November" in the Word template is outdated.
+**Required format:** official IAMOT 2027 Word template, A4, **maximum 12 pages**, double-blind review.
+**Working branch:** `corrections/scientific-consistency-2026-12-20`
 
-**Conference:** IAMOT 2027 (36th International Association for Management of Technology)  
-**Track:** Algorithmic Governance (Track 1)  
-**Full-paper deadline:** 30 December 2026
+## Status (26 December 2026)
 
-## Repository structure
+- Author and blind manuscripts exist as editable DOCX plus PDF in the official template: `submission/IAMOT_2027_FINAL/`.
+- **They run 18 pages, not 12.** The limit is not met; reaching it needs author decisions on cuts (plan in `reports/IAMOT_TEMPLATE_COMPLIANCE_AND_DOCX_COMPARISON.md`).
+- The paper has not been submitted through EasyChair and no fees have been paid.
 
-```
-├── manuscript/
-│   ├── TRACE_HR_2026_MANUSCRIPT_FULL.docx      # Author version (to be added)
-│   └── TRACE_HR_2026_MANUSCRIPT_BLINDED.pdf     # Blinded version (to be added)
-├── review/
-│   ├── reference_audit.md                       # DOI verification for all 15 references
-│   └── proofread_and_drafts.md                  # Proofread findings + draft declarations
-└── README.md
-```
+## Where things are
 
-## Status
+| Folder | Contents | Status |
+|---|---|---|
+| `submission/IAMOT_2027_FINAL/` | Final DOCX/PDF (author and blind), audit, checksums | **Current deliverables** |
+| `conference_materials/` | Official template and CFP, unmodified | Reference |
+| `manuscript/source/` | Body text, abstracts and the DOCX build script | Source of the Word files |
+| `manuscript/` (top level) | Earlier Word manuscripts (`FULL`, `CORRECTED`), correction log | Historical |
+| `lncs/` | LaTeX/LNCS author and blind manuscripts and 21-page PDFs | Historical, not for submission |
+| `figures/` | Figures 1-3 (PDF and PNG) | Used by both formats |
+| `pipeline/`, `reproducibility/` | Public-data proxy pipeline and frozen reproduction scripts | Research code |
+| `reports/` | Readiness, reconciliation, integrity and template-compliance reports | Current |
+| `review/` | Reference and proofreading audits | Historical |
+| `SHA256SUMS.txt` | Checksums of repository files listed in it | Repo-wide |
 
-### Completed
-- [x] Reference audit — all 15 DOIs verified via Crossref API, no retractions
-- [x] Manuscript proofread — 2 corrections needed (see review/proofread_and_drafts.md)
-- [x] IAMOT 2027 requirements check — not yet public; Springer LNCS likely
-- [x] Draft AI-use, competing-interests and code-availability declarations
+No raw data, parcel extracts or credentials are in the repository; the study uses Cook County open data (see the manuscript's Data availability statement).
 
-### Corrections needed (before submission)
-1. Resolve 7,873 vs 7,872 held-out sales count (Section 4.3 vs Table 1)
-2. Add "(Table 3)" cross-reference in Section 5.5
+## Key results (unchanged by the format work)
 
-### Researcher-only items
-- Fill author details, affiliation, ORCID
-- Fill self-citation in Section 4.2
-- Finalise and personalise declarations
-- Apply IAMOT Word template if required
-- Submit via IAMOT conference system
-- Conference registration and fee
+- Verdict-cell agreement between the manuscript and the proxy pipeline: **23 of 24** strategy x budget cells (95.8%).
+- Hypothesis-level agreement: **2 of 4** (H1 and H3 match; H2 and RQ4 differ). These are different metrics and must not be conflated.
+- IAAO ratio study on the proxy data: COD 28.65, PRD 1.1140, both outside IAAO standards.
 
-### Blocked on analysis repository
-- Table 1 reconciliation against scoring code
-- Post-30-July sensitivity recalculation
-- Clean-clone reproduction
-- Automated testing
-- GitHub release packaging
+## Proxy limitation
+
+The public pipeline uses **mailed values** as a stand-in for **model values**, because reproducing the CCAO model run needs `runs.csv`, which is not public. The pipeline is therefore not an exact replication of the model-value analysis in the paper. It shifts thresholds and base rates and changes two hypothesis-level conclusions. The paper discloses this in the figure captions and the Limitations section; see `reports/RECONCILIATION_REPORT.md`.
+
+## Remaining author decisions and actions
+
+1. Decide the cuts to reach 12 pages, or confirm the limit with iamot@miami.edu.
+2. Resolve the title difference between the Word and LaTeX sources and the abstract-length conflict (template 150-250 vs website 250-500 words).
+3. Check the DOCX files in Microsoft Word.
+4. Upload the blind version through EasyChair before 31 December 2026; register an author by 14 February 2027.
+
+See `SUBMISSION_CHECKLIST.md`.

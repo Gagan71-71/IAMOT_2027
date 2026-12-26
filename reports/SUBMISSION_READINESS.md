@@ -1,97 +1,34 @@
-# IAMOT 2027 Submission Readiness Assessment
+# TRACE-HR 2026 - Submission Readiness
 
-**Paper:** TRACE-HR 2026 — Targeted Human Review of Automated Property Assessments  
-**Author:** Gagan Athresh Kalavathi Nanjunda Jetty  
-**Conference:** IAMOT 2027 (36th International Association for Management of Technology)  
-**Deadline:** 30 December 2026  
-**Date of assessment:** 20 December 2026  
-**Repository:** https://github.com/Gagan71-71/IAMOT_2027
+**Updated:** 26 December 2026  **Deadline:** 31 December 2026  **Branch:** `corrections/scientific-consistency-2026-12-20`
+**Overall: AMBER - formatted in the official IAMOT template, but 18 pages against a 12-page limit.**
 
----
+## Current deliverables (`submission/IAMOT_2027_FINAL/`)
 
-## Deliverable Status
+| Item | Status | Notes |
+|---|---|---|
+| Author DOCX / PDF | Built | 18 pages |
+| Blind DOCX / PDF | Built | 18 pages; identity audit clean |
+| Official template used | PASS | A4, template margins and styles |
+| 12-page maximum | **FAIL** | 18 pages; cuts need author judgement |
+| Abstract 150-250 words | PASS | 236 words (original 282 words kept in `manuscript/source/`) |
+| 3-5 keywords | PASS | 5 |
+| Disclosure of Interests / Acknowledgments / AI use | PASS | Present |
+| Figures >= 300 dpi, captions below; tables captions above | PASS | Inspected on rendered pages |
+| Mailed-value proxy disclosure | PASS | All three figure captions and Limitations |
+| EasyChair submission | NOT DONE | Author action |
 
-| # | Deliverable | File | Status |
-|---|------------|------|--------|
-| 1 | Anonymised LNCS .tex | `lncs/TRACE_HR_2026_LNCS_BLIND.tex` | GREEN |
-| 2 | Author-identified LNCS .tex | `lncs/TRACE_HR_2026_LNCS_AUTHOR.tex` | GREEN |
-| 3 | Corrected manuscript (.docx) | `manuscript/TRACE_HR_2026_MANUSCRIPT_CORRECTED.docx` | GREEN |
-| 4 | Original full manuscript (.docx) | `manuscript/TRACE_HR_2026_MANUSCRIPT_FULL.docx` | GREEN |
-| 5 | Blinded manuscript (.pdf) | `manuscript/TRACE_HR_2026_MANUSCRIPT_BLINDED.pdf` | GREEN |
-| 6 | Figure 1 — Precision plot | `figures/figure_1_precision.pdf` | GREEN |
-| 7 | Figure 2 — Bootstrap CIs | `figures/figure_2_bootstrap_ci.pdf` | GREEN |
-| 8 | Figure 3 — Heatmap | `figures/figure_3_heatmap.pdf` | GREEN |
-| 9 | Pipeline Stage A | `pipeline/stage_a_queues.py` | GREEN |
-| 10 | Pipeline Stage B | `pipeline/stage_b_outcomes.py` | GREEN |
-| 11 | Pipeline Stage C | `pipeline/stage_c_figures.py` | GREEN |
-| 12 | Figure generation | `pipeline/generate_figures.py` | GREEN |
-| 13 | Pipeline results | `pipeline/stage_b_results.csv` | GREEN |
-| 14 | Diagnostics | `pipeline/stage_c_diagnostics.txt` | GREEN |
-| 15 | Pipeline README | `pipeline/README.md` | GREEN |
-| 16 | Reconciliation report | `reports/RECONCILIATION_REPORT.md` | GREEN |
-| 17 | Integrity report | `reports/SCIENTIFIC_INTEGRITY_REPORT.md` | GREEN |
-| 18 | SHA-256 checksums | `SHA256SUMS.txt` | GREEN |
-| 19 | Reference audit | `review/reference_audit.md` | GREEN |
-| 20 | Manuscript corrections log | `manuscript/MANUSCRIPT_CORRECTIONS.md` | GREEN |
+Historical (not for submission): the 21-page LNCS PDFs in `lncs/`, the Word files `manuscript/TRACE_HR_2026_MANUSCRIPT_*.docx`.
 
-## Format Compliance
+## Scientific consistency
 
-| Requirement | Status | Notes |
-|------------|--------|-------|
-| Springer LNCS format (`llncs` class) | GREEN | `\documentclass[runningheads]{llncs}` |
-| Author block (identified version) | GREEN | Full name, affiliation, email |
-| Double-blind (anonymised version) | GREEN | All identifying info removed |
-| Section hierarchy | GREEN | `\section` / `\subsection` properly nested |
-| Figures as PDF | GREEN | All 3 figures as vector PDF |
-| Figure environments with captions/labels | GREEN | `\begin{figure}...\caption...\label` |
-| Required packages | GREEN | longtable, booktabs, graphicx, etc. |
-| Declarations section | GREEN | Data, code, ethics, funding, competing interests, AI-use, author contribution |
+23 of 24 verdict cells match; 2 of 4 hypothesis-level conclusions match (H1, H3 match; H2, RQ4 differ under the mailed-value proxy). The paper's results are unchanged. The pipeline is not an exact replication of the model-value analysis. Nothing in the manuscript claims the pre-registration was publicly registered or that human review improves assessments.
 
-## Scientific Rigour
+## Conflicts and decisions for the author
 
-| Check | Status | Notes |
-|-------|--------|-------|
-| Pre-registration integrity | GREEN | Temporal separation maintained |
-| Data provenance | GREEN | All from Cook County open data |
-| Pipeline reproduces conclusions | GREEN (23/24 cells) | H1, H3, RQ4 match; H2 differs due to proxy |
-| Proxy limitation disclosed | GREEN | Mailed vs model values documented |
-| No fabricated data | GREEN | All outputs from pipeline execution |
-| No overstated claims | GREEN | Manuscript does not claim full reproduction |
-| AI-use disclosed | GREEN | Statement in declarations |
-| Conflicts disclosed | GREEN | No conflicts declared |
+1. 12-page limit vs about 6,700 words (website 6,000-8,000 words; CFP "approx. 6,000 words in 12 pages").
+2. Abstract length: template 150-250, website/CFP 250-500.
+3. Title differs between the Word ("Who Gets a Second Look?...") and LaTeX sources; the LaTeX title is used.
+4. Template says "by 15 November"; CFP and website say 31 December 2026, which is used.
 
-## Items Requiring Author Action
-
-| # | Item | Priority |
-|---|------|----------|
-| 1 | **Compile LNCS .tex to PDF** — requires LaTeX installation with `llncs.cls`. Author should compile both BLIND and AUTHOR versions | HIGH |
-| 2 | **Review AI-use statement** — verify accuracy and completeness per IAMOT/Springer policy | HIGH |
-| 3 | **Verify figure captions** — ensure captions in .tex match manuscript intent (Figure 2 and 3 captions were updated for pipeline figures) | MEDIUM |
-| 4 | **Submit via IAMOT portal** — this assessment does not include portal submission | HIGH |
-| 5 | **Check IAMOT 2027 page length limit** — LNCS proceedings typically allow 12–16 pages; verify against call for papers | MEDIUM |
-| 6 | **Verify IAMOT 2027 deadline** — assumed 30 December 2026; confirm when CFP is published | HIGH |
-
-## Overall Assessment
-
-### GREEN — Submission-ready, pending author compilation and portal submission
-
-The manuscript is complete with:
-- Full LNCS-formatted LaTeX source (author-identified and double-blind versions)
-- All three publication-quality figures
-- Complete reproduction pipeline with documentation
-- Transparent disclosure of proxy limitation
-- All required declarations filled
-- SHA-256 integrity verification
-- Reconciliation and scientific integrity reports
-
-The primary remaining steps are author-side: compiling the .tex to PDF, reviewing the AI-use
-statement, and submitting through the IAMOT conference portal.
-
----
-
-**Commits:**
-- `e190b88` — Review materials
-- `57beb8e` — Manuscript files and checklist
-- `4ea84f8` — Pipeline, figures, corrected manuscript
-- `d803796` — Initial LNCS conversion
-- `43cb0c7` — Submission-ready manuscripts, reports, checksums
+Full detail: `reports/IAMOT_TEMPLATE_COMPLIANCE_AND_DOCX_COMPARISON.md` and `submission/IAMOT_2027_FINAL/FINAL_SUBMISSION_AUDIT.md`.

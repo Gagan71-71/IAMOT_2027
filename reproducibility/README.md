@@ -31,10 +31,12 @@ rounded model values by more than 0.5 % for 40.9 % of parcels. This shifts:
 
 - The percentage-gap threshold from 47.29 % (manuscript) to 65.14 % (pipeline)
 - The base rate from 12.1 % to 6.3 %
-- One hypothesis result: H2 is SUPPORTED in the pipeline but NOT SUPPORTED
-  in the manuscript
+- Two hypothesis-level conclusions:
+  - H2 is SUPPORTED in the pipeline but NOT SUPPORTED in the manuscript
+  - RQ4 is MIXED in the pipeline but NEGATIVE in the manuscript
 
-All other directional conclusions match.
+H1 and H3 match directionally. At the hypothesis level, 2 of 4 conclusions
+agree. Verdict-cell agreement (strategy × budget) is 23/24 (95.8%).
 
 ---
 
@@ -150,7 +152,8 @@ After running all four steps, compare:
 
 2. **`output/stage_b_results.csv`** against manuscript Table 2 — precision
    values will differ quantitatively (proxy effect) but directional
-   conclusions (which strategies beat random) should match for H1, H3, and RQ4.
+   conclusions (which strategies beat random) should match for H1 and H3.
+   H2 and RQ4 differ due to the proxy limitation.
 
 3. **Figures** against the manuscript — patterns should match; exact values
    reflect the proxy threshold.

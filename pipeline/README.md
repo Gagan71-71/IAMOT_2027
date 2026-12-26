@@ -50,19 +50,38 @@ The manuscript's analysis uses the CCAO's internal model values (the rounded out
 
 The proxy shifts the absolute threshold and base rate but preserves:
 - **Rank ordering** of strategies (neighbourhood gap and value change remain top performers)
-- **Directional conclusions** for all four hypotheses (H1 supported, H2 not supported, H3 not supported, RQ4 negative/mixed)
-- **Verdict table** agreement on 23 of 24 cells (strategy × budget)
-- **IAAO ratio-study findings** on regressivity (COD = 28.65, PRD = 1.11, both outside IAAO standards)
+- **Verdict table** agreement on 23 of 24 strategy-budget cells
+- **IAAO ratio-study findings** on regressivity (COD = 28.65, PRD = 1.1140, both outside IAAO standards)
 
-The single discrepant cell (combined strategy at 5% budget) has a borderline Holm-adjusted p-value. The pipeline's pre-registered percentage threshold and held-out sale counts differ from the manuscript for the same reason.
+However, the proxy changes two hypothesis-level conclusions:
+
+| Hypothesis | Manuscript (model values) | Pipeline (mailed proxy) | Agreement |
+|---|---|---|---|
+| H1 (risk identification) | SUPPORTED | SUPPORTED | ✓ |
+| H2 (accuracy improvement) | NOT SUPPORTED | SUPPORTED | ✗ |
+| H3 (neighbourhood bootstrap) | NOT SUPPORTED | NOT SUPPORTED | ✓ |
+| RQ4 (review effectiveness) | NEGATIVE | MIXED | ✗ |
+
+**At the hypothesis level, 2 of 4 conclusions match.** The 23/24 verdict-cell agreement does not imply hypothesis-level agreement, because hypothesis conclusions aggregate across budgets and designs.
+
+The single discrepant verdict cell (combined strategy at 5% budget) has a borderline Holm-adjusted p-value. The pipeline's pre-registered percentage threshold and held-out sale counts differ from the manuscript for the same reason.
+
+## Validation tiers
+
+This reproduction distinguishes three levels of validation:
+
+1. **Verdict-cell agreement** (23/24 = 95.8%): directional match of individual strategy × budget cells in the precision table.
+2. **Hypothesis-level agreement** (2/4 = 50%): whether the overall conclusion for each hypothesis matches. H1 and H3 match; H2 and RQ4 differ.
+3. **Exact numerical reproduction**: not achieved. The mailed-value proxy produces different thresholds, base rates, and p-values. Full numerical reproduction requires the CCAO model run's `runs.csv`.
 
 ## Validation summary
 
-The pipeline validates the manuscript's core findings:
+The pipeline validates key aspects of the manuscript's findings:
 - Five of eight strategies beat random allocation at the 15% budget (value change, neighbourhood gap, combined, learned, lowest value)
 - Three strategies (parcel sale gap, low comparable support, stage disagreement) do not reliably outperform random
 - The assessment system shows substantial regressivity (COD and PRD outside IAAO standards)
 - No strategy achieves the IAAO-standard PRD of 0.98–1.03
+- H1 and H3 conclusions are reproduced; H2 and RQ4 conclusions differ under the mailed-value proxy
 
 ## Citation
 
