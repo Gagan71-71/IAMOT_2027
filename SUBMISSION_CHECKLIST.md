@@ -16,7 +16,7 @@
 
 ## Open
 
-- [ ] **12-page limit not met: 18 pages.** Author decision on cuts (plan in reports/IAMOT_TEMPLATE_COMPLIANCE_AND_DOCX_COMPARISON.md)
+- [ ] Open both DOCX files in Word and confirm 12 pages (LibreOffice rendering gives 12 / 12)
 - [ ] Resolve abstract-length conflict (template 150-250 vs website/CFP 250-500 words)
 - [ ] Open the DOCX files in Word and check pagination
 - [ ] Submit the blind version through EasyChair (author action, not done)

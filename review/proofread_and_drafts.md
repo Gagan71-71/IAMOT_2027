@@ -1,7 +1,7 @@
 # TRACE-HR 2026 — Proofread, IAMOT Requirements & Draft Declarations
 
 **Prepared:** 20 December 2026  
-**Manuscript:** "Who Gets a Second Look? A Pre-Registered 2026 Test of Targeted Human Review for Algorithmic Property Assessment"
+**Manuscript:** "[superseded earlier title; canonical title is in submission/IAMOT_2027_FINAL/README_SUBMISSION.md]"
 
 ---
 

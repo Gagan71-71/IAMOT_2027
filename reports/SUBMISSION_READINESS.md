@@ -1,3 +1,5 @@
+> **Superseded (2026-12-27):** page-count and title statements below describe earlier 18-page states. Current status: see `submission/IAMOT_2027_FINAL/FINAL_SUBMISSION_AUDIT.md` (12 pages, canonical title).
+
 # TRACE-HR 2026 - Submission Readiness
 
 **Updated:** 26 December 2026  **Deadline:** 31 December 2026  **Branch:** `corrections/scientific-consistency-2026-12-20`

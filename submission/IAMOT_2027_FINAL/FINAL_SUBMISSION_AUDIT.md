@@ -1,91 +1,34 @@
-# Final submission audit — IAMOT 2027 package
+# FINAL SUBMISSION AUDIT — IAMOT 2027 (official Word template)
 
-Date: 26 December 2026. Statuses: PASS, FAIL, BLOCKED, NOT RUN. Each PASS was produced by a command or by inspecting the rendered pages in this session.
+Statuses: PASS = performed and met; FAIL; NOT VERIFIED = not performed or not possible here; NOT APPLICABLE.
+Renderer: LibreOffice 24.2 (Liberation Serif substitutes for Times New Roman). Microsoft Word was not available.
 
-## Summary
+| # | Check | Status | Evidence |
+|---|---|---|---|
+| 1 | Author PDF ≤ 12 pages | PASS (LibreOffice) | 12 pages (`pdfinfo`) |
+| 2 | Blind PDF ≤ 12 pages | PASS (LibreOffice) | 12 pages |
+| 3 | 12 pages in Microsoft Word | NOT VERIFIED | Word not available; breaks may differ |
+| 4 | Abstract 150–250 words | PASS | 236 words, counted programmatically from the DOCX |
+| 5 | Keywords 3–5 | PASS | 5 |
+| 6 | Final manuscript word count | PASS (recorded) | Blind: 4,035 words of body text (headings, abstract, captions, declarations; excl. references and table cells); table cells 205; references 397; total paragraphs 4,432. Author: 4,465 paragraph words |
+| 7 | Canonical title in author DOCX/PDF, blind DOCX/PDF, README, document properties | PASS | Exact string (straight apostrophe) found in all four manuscripts' text and DOCX core title; PDF title metadata matches |
+| 8 | Alternative title absent from final package | PASS | string search of the submission folder and ZIP contents found no occurrence |
+| 9 | Template: A4, margins, styles | PASS | 21.0 × 29.7 cm; margins 4.40 / 5.20 cm; styles papertitle, author, address, abstract, keywords, heading1/2, p1a, tablecaption, figurecaption, referenceitem |
+| 10 | Heading numbering (two levels), table captions above, figure captions below | PASS | style counts and visual inspection |
+| 11 | Font size/spacing not reduced below template | PASS | template styles unchanged; tables use 9 pt in line with template caption/reference size |
+| 12 | Blind identity audit | PASS | no name, e-mail, affiliation, repository account in DOCX XML, core properties (author blank), headers/footers, PDF text, PDF metadata; no comments, no tracked changes. The AI-use statement names Claude/Anthropic (tool, not author identity) |
+| 13 | Author version identity and declarations | PASS | name, ASU affiliation, e-mail, funding, competing-interest, AI-use statements present |
+| 14 | Author vs blind scientific parity | PASS | paragraph diff shows only author block, code link and author-contribution sentence differ |
+| 15 | Citations ↔ references | PASS | 14 in-text author-year citations each match a reference entry and vice versa (programmatic); DOIs present for 13 of 14 (IAAO standard has none) |
+| 16 | DOI resolution online | NOT VERIFIED in this run | resolved in earlier audit passes; not rerun |
+| 17 | Scientific findings and limitations preserved | PASS | 23/24 cells (95.8%) vs 2/4 hypothesis-level; H1 and H3 match, H2 and RQ4 differ; proxy disclosure; no causal claim; limitations and pre-registration disclosure kept |
+| 18 | Figures are proxy-pipeline figures, captioned as such | PASS | all three captions state mailed-value proxy |
+| 19 | Visual inspection of all pages (both PDFs) | PASS at 60 dpi contact-sheet level; NOT VERIFIED at Word level | no blank pages, no clipped content, figures and tables present. Small figure text is about 5 pt in the plotted image |
+| 20 | No comments / tracked changes | PASS | DOCX XML |
+| 21 | Content removed to reach 12 pages | RECORDED | Table 3 converted to prose; exploratory details trimmed; Figure 3 caption corrected to match the image. See README |
+| 22 | Conflict: website 6,000–8,000 words vs 12-page limit | UNRESOLVED | 12 pages followed; not padded |
+| 23 | Conflict: abstract 150–250 (template) vs 250–500 (website/CFP) | UNRESOLVED | 236-word abstract used |
+| 24 | EasyChair submission / registration | NOT APPLICABLE | author action; not performed |
+| 25 | CI | NOT APPLICABLE | no CI configured in repository |
 
-The package is **not submission-ready as it stands**: the manuscripts are 18 pages and the template limit is 12 (FAIL). Everything else that could be checked passed. The 12-page reduction is blocked on author decisions about which scientific content to compress.
-
-## A. Inputs
-
-| Check | Status | Evidence |
-|---|---|---|
-| Uploaded ZIP integrity | PASS | `unzip -t`: no errors |
-| ZIP manifest | PASS | 37/37 `SHA256SUMS.txt` entries OK; no missing or unmanifested files |
-| ZIP identical to repository working tree | PASS | byte comparison of all 37 files: no differences |
-| Official template and CFP present | PASS | both read; template parsed for styles, margins and sample text |
-| Template website cross-check (live iamot2027.com) | NOT RUN | host blocked in this session (HTTP 403); template and CFP were taken from the author's uploads |
-
-## B. Manuscript reconciliation
-
-| Check | Status | Evidence |
-|---|---|---|
-| Three Word versions compared (text, tables, images, comments, tracked changes, styles, properties) | PASS | see `reports/IAMOT_TEMPLATE_COMPLIANCE_AND_DOCX_COMPARISON.md` |
-| Authoritative source chosen | PASS | `CORRECTED.docx` for Word; the LaTeX author manuscript is the build source; modified `FULL.docx` has no unique content |
-| Body numbers vs `CORRECTED.docx` | PASS | numeric-token comparison: no body differences beyond section, list and caption numbering |
-| Title consistent between Word and LaTeX sources | FAIL (author decision) | Word: "Who Gets a Second Look?…"; LaTeX and this package: "Targeted Human Review of Automated Property Assessments…" |
-
-## C. Template compliance and length
-
-| Check | Status | Evidence |
-|---|---|---|
-| A4, template margins and styles | PASS | 21.0 × 29.7 cm; margins 4.4 / 5.2 cm read from the DOCX; template styles applied |
-| Maximum 12 pages | **FAIL** | 18 pages, both PDFs (`pdfinfo`) |
-| Abstract 150–250 words | PASS | 236 words |
-| 3–5 keywords | PASS | 5 |
-| Abstract limit conflict with website/CFP (250–500) | BLOCKED | no official resolution available; not invented |
-| Template placeholder text and "15 November" removed | PASS | text search of both PDFs: 0 hits |
-| Word count vs website range (6,000–8,000) | PASS | 6,031 words main text (6,741 incl. tables and references) |
-| Word count vs 12 pages | FAIL | see above |
-
-## D. Content preservation
-
-| Check | Status | Evidence |
-|---|---|---|
-| Results, hypotheses, figures unchanged | PASS | body built from the reviewed LaTeX text; figures are the existing PNGs |
-| Mailed-value proxy caption on all three figures | PASS | captions read in the DOCX |
-| Limitations section and model-to-sale-gap caveat present | PASS | Section 7 present |
-| Content removed or changed in conversion | Documented | abstract shortened 282 → 236 words; keywords 7 → 5; "Figure" → "Fig."; headings in sentence case; declarations regrouped under template headings (funding and AI use in Acknowledgments, competing interests as Disclosure of Interests); author-contribution line in the blind version carries no name |
-| 23/24 vs 2/4 distinction | PASS | preserved in README and reports (not stated in the paper text) |
-
-## E. Identity
-
-| Check | Status | Evidence |
-|---|---|---|
-| Author version identifies the correct author and affiliation | PASS | name, affiliation, e-mail in the author block; document properties name the author |
-| Blind DOCX: no name, affiliation, e-mail, repository link | PASS | searched all XML parts and `.rels`: 0 hits |
-| Blind DOCX: no comments, tracked changes, headers/footers with identity | PASS | 0 comment references, 0 insertions/deletions; the only header content is the page number |
-| Blind metadata | PASS | creator and last-modified-by empty; title generic; the template's original creator metadata removed |
-| Blind PDF | PASS | text search: 0 hits; PDF Author field absent |
-| PMI / CMAA not mentioned | PASS | absent from both manuscripts |
-| Author and blind versions otherwise identical | PASS | paragraph diff shows only the author block, code link and author-contributions sentence |
-
-## F. Rendering
-
-| Check | Status | Evidence |
-|---|---|---|
-| Both DOCX open | PASS | `python-docx` loads both (219/217 paragraphs, 3 tables, 3 images); LibreOffice converts both |
-| Both PDFs open | PASS | `pdfinfo` |
-| PDF text matches DOCX | PASS | word-type comparison: differences are only line-break hyphenation of long identifiers |
-| Every page of both PDFs viewed | PASS | all 18 pages of each reviewed as rendered images at contact-sheet resolution (about 60 dpi); no blank page, clipped text or missing image seen. Fine print (e.g. table cells) was not read at high zoom |
-| Figure captions below, table captions above | PASS | seen on rendered pages |
-| Page numbering | PASS | numbers 2–18 top right; none on page 1 (template `titlePg`) |
-| Fonts | PASS (with note) | PDFs embed Liberation Serif/Mono (LibreOffice substitution for Times New Roman / Courier New); Word will use the template fonts, so pagination may shift slightly |
-| Equations | PASS | one inline "±"; no displayed equations |
-| Rendering in Microsoft Word | NOT RUN | no Word available |
-| Internal references | PASS | Fig. 1–3, Table 1–3, Sections 4.4, 5.4 and 7 all resolve to existing items |
-| Placeholders / unresolved comments | PASS | none found |
-| References vs citations | NOT RUN (full) | the 14-entry reference list is unchanged from the audited version (`review/reference_audit.md`); in-text citations were not re-matched one by one |
-
-## G. Declarations
-
-| Item | Status |
-|---|---|
-| Disclosure of Interests (required) | PASS |
-| Acknowledgments with funding statement | PASS |
-| Generative AI use (Claude, Anthropic; code drafting, pipeline development, statistical verification, formatting, copy-editing) | PASS |
-| AI not listed as author | PASS |
-
-## H. Not done by design
-
-EasyChair submission, registration and fees: author actions.
+Not claimed: Word-rendered equivalence; exact replication of the official model; public registration of the pre-registration.

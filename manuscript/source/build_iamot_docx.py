@@ -18,7 +18,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 TITLE = ("Targeted Human Review of Automated Property Assessments: "
          "A Pre-Registered Test of Review-Allocation Strategies "
-         "for Cook County\u2019s 2026 Residential Model")
+         "for Cook County's 2026 Residential Model")
 KEYWORDS = ("algorithmic governance, human-in-the-loop review, automated valuation, "
             "property assessment, vertical equity")
 
@@ -325,6 +325,8 @@ class Builder:
         for i, r in enumerate(rows):
             trPr = tbl.rows[i]._tr.get_or_add_trPr()
             cs = OxmlElement("w:cantSplit"); trPr.append(cs)
+            if i == 0 and len(rows) > 5:
+                th = OxmlElement("w:tblHeader"); trPr.append(th)
             for j, cell in enumerate(r):
                 c = tbl.cell(i, j)
                 c.width = Emu(widths[j] * 635)
@@ -332,7 +334,7 @@ class Builder:
                 p.style = self.doc.styles["Normal"]
                 p.paragraph_format.first_line_indent = Emu(0)
                 p.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
-                p.paragraph_format.keep_with_next = (i < len(rows) - 1)
+                p.paragraph_format.keep_with_next = (i < min(2, len(rows) - 1)) if len(rows) > 5 else (i < len(rows) - 1)
                 for k, bl in enumerate(cell):
                     if k:
                         p.add_run().add_break()
@@ -380,7 +382,7 @@ class Builder:
     def core(self, author):
         cp = self.doc.core_properties
         cp.author = author; cp.last_modified_by = author
-        cp.title = TITLE if self.mode == "author" else "IAMOT 2027 full paper (double-blind review version)"
+        cp.title = TITLE
         cp.subject = ""; cp.keywords = ""; cp.comments = ""; cp.category = ""
         now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0, tzinfo=None)
         cp.created = now; cp.modified = now; cp.revision = 1

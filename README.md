@@ -9,7 +9,7 @@
 ## Status (26 December 2026)
 
 - Author and blind manuscripts exist as editable DOCX plus PDF in the official template: `submission/IAMOT_2027_FINAL/`.
-- **They run 18 pages, not 12.** The limit is not met; reaching it needs author decisions on cuts (plan in `reports/IAMOT_TEMPLATE_COMPLIANCE_AND_DOCX_COMPARISON.md`).
+- **Both manuscripts now measure 12 pages** (LibreOffice rendering; Word page count not verified). See `submission/IAMOT_2027_FINAL/FINAL_SUBMISSION_AUDIT.md`.
 - The paper has not been submitted through EasyChair and no fees have been paid.
 
 ## Where things are
