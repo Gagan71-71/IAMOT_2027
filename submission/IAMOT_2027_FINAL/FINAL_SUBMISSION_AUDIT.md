@@ -7,7 +7,7 @@ Renderer: LibreOffice 24.2 (Liberation Serif substitutes for Times New Roman). M
 |---|---|---|---|
 | 1 | Author PDF ≤ 12 pages | PASS (LibreOffice) | 12 pages (`pdfinfo`) |
 | 2 | Blind PDF ≤ 12 pages | PASS (LibreOffice) | 12 pages |
-| 3 | 12 pages in Microsoft Word | NOT VERIFIED | Word not available; breaks may differ |
+| 3 | 12 pages in Microsoft Word | PASS for blind DOCX (confirmed by the author); NOT VERIFIED for author DOCX | Author's screenshot of the blind DOCX in Word for Mac shows "Page 1 of 12" (status bar word count 4,674, which includes tables, references and the abstract). Not performed by the assistant; the author DOCX page count in Word was not reported |
 | 4 | Abstract 150–250 words | PASS | 236 words, counted programmatically from the DOCX |
 | 5 | Keywords 3–5 | PASS | 5 |
 | 6 | Final manuscript word count | PASS (recorded) | Blind: 4,035 words of body text (headings, abstract, captions, declarations; excl. references and table cells); table cells 205; references 397; total paragraphs 4,432. Author: 4,465 paragraph words |
