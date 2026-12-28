@@ -436,16 +436,16 @@ def main():
         d.append(("Data availability.", dd["Data availability"]))
         d.append(("Code availability.",
                   "Code and figure-generation scripts are available at " + CODE_URL + "."
-                  if mode == "author" else "[Repository link withheld for double-blind review.]"))
+                  if mode == "author" else "Code and figure-generation scripts are held in a replication package that is not linked in this review version."))
         d.append(("Ethics and privacy.", dd["Ethics and privacy"]))
         d.append(("Author contributions.",
                   "Sole author. Conceptualisation, data curation, formal analysis, investigation, "
                   "methodology, pre-registration, software, validation, visualisation, writing "
                   "\u2013 original draft, writing \u2013 review and editing: G. A. K. N. Jetty."
                   if mode == "author" else
-                  "Sole author. All contributor roles were performed by the author [name withheld for review]."))
+                  "Sole author; the author performed all contributor roles."))
         ack = ("Funding: " + plain(dd["Funding"]) + " Use of generative AI: " + plain(dd["Use of AI tools"]))
-        d.append(("Acknowledgments.", ack))
+        d.append(("Acknowledgments." if mode == "author" else "Funding and use of generative AI.", ack))
         d.append(("Disclosure of Interests.", plain(dd["Competing interests"])))
         bu.sources = [x for (l, x) in decl if l.startswith("Data and software sources")]
         bu.sources = ([{"t": "Strong", "c": [{"t": "Str", "c": "Data and software sources (not academic references)."}]},

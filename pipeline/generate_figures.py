@@ -17,12 +17,12 @@ OUTPUT_DIR = os.path.join(os.path.dirname(__file__), '..', 'output')
 # Style
 plt.rcParams.update({
     'font.family': 'serif',
-    'font.size': 9,
-    'axes.labelsize': 10,
-    'axes.titlesize': 11,
-    'xtick.labelsize': 8,
-    'ytick.labelsize': 8,
-    'legend.fontsize': 7.5,
+    'font.size': 8,
+    'axes.labelsize': 8.5,
+    'axes.titlesize': 8.5,
+    'xtick.labelsize': 7.5,
+    'ytick.labelsize': 7.5,
+    'legend.fontsize': 7,
     'figure.dpi': 300,
     'savefig.dpi': 300,
     'savefig.bbox': 'tight',
@@ -61,7 +61,7 @@ def load_data():
 
 def figure_1_precision(data):
     """Figure 1: Precision by budget for each strategy (countywide)."""
-    fig, ax = plt.subplots(figsize=(5.5, 4))
+    fig, ax = plt.subplots(figsize=(4.1, 3.0))
 
     prec_data = data['figure_1_precision']
     budgets = ['5%', '15%', '25%']
@@ -85,8 +85,10 @@ def figure_1_precision(data):
     ax.set_xlabel('Review budget (% of population)')
     ax.set_ylabel('Precision (%)')
     ax.set_title('Outcome 1: Share of selected sold parcels with high discrepancy')
-    ax.legend(loc='upper right', frameon=True, framealpha=0.9, ncol=2)
-    ax.set_ylim(bottom=0)
+    ax.legend(loc='upper center', frameon=False, ncol=3, columnspacing=1.0, handlelength=2.2)
+    ax.set_ylim(0, 36)  # headroom so the legend does not overlap any line
+    ax.set_yticks([0, 5, 10, 15, 20, 25])
+    ax.spines['left'].set_bounds(0, 25)
 
     path = os.path.join(OUTPUT_DIR, 'figure_1_precision.pdf')
     fig.savefig(path)
@@ -99,7 +101,7 @@ def figure_1_precision(data):
 
 def figure_2_bootstrap(data):
     """Figure 2: Bootstrap 95% CIs for precision (countywide, 15% budget)."""
-    fig, ax = plt.subplots(figsize=(5.5, 3.5))
+    fig, ax = plt.subplots(figsize=(4.1, 2.6))
 
     boot_data = data['figure_2_bootstrap']
     budget = '15%'
@@ -128,7 +130,7 @@ def figure_2_bootstrap(data):
     ax.set_title('Bootstrap 95% confidence intervals (1,000 replicates)')
     ax.invert_yaxis()
     if base_rate:
-        ax.legend(loc='lower right', frameon=True)
+        ax.legend(loc='center right', frameon=True)
 
     path = os.path.join(OUTPUT_DIR, 'figure_2_bootstrap_ci.pdf')
     fig.savefig(path)
@@ -141,7 +143,7 @@ def figure_2_bootstrap(data):
 
 def figure_3_strategy_heatmap(data):
     """Figure 3: Strategy × budget verdict heatmap."""
-    fig, ax = plt.subplots(figsize=(4.5, 4))
+    fig, ax = plt.subplots(figsize=(4.1, 3.5))
 
     prec_data = data['figure_1_precision']
     boot_data = data['figure_2_bootstrap']
@@ -182,7 +184,7 @@ def figure_3_strategy_heatmap(data):
             val = matrix[i, j]
             color = 'white' if val > matrix.max() * 0.6 else 'black'
             ax.text(j, i, f'{val:.1f}', ha='center', va='center',
-                    color=color, fontsize=8)
+                    color=color, fontsize=7.5)
 
     cbar = fig.colorbar(im, ax=ax, shrink=0.8)
     cbar.set_label('Precision (%)')
