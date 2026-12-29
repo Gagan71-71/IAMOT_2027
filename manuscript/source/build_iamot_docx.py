@@ -18,7 +18,7 @@ from docx.enum.text import WD_ALIGN_PARAGRAPH
 
 TITLE = ("Targeted Human Review of Automated Property Assessments: "
          "A Pre-Registered Test of Review-Allocation Strategies "
-         "for Cook County\u2019s 2026 Residential Model")
+         "for Cook County's 2026 Residential Model")
 KEYWORDS = ("algorithmic governance, human-in-the-loop review, automated valuation, "
             "property assessment, vertical equity")
 
@@ -26,7 +26,7 @@ AUTHOR_NAME = "Gagan Athresh Kalavathi Nanjunda Jetty"
 AUTHOR_ADDR = ("M.S. in Management of Technology, Arizona State University, "
                "Tempe, Arizona, USA")
 AUTHOR_EMAIL = "gaganathresh07@gmail.com"
-CODE_URL = "https://github.com/Gagan71-71/iamot_2027"
+CODE_URL = "https://github.com/Gagan71-71/IAMOT_2027"
 
 
 HEADFIX = {
@@ -325,6 +325,8 @@ class Builder:
         for i, r in enumerate(rows):
             trPr = tbl.rows[i]._tr.get_or_add_trPr()
             cs = OxmlElement("w:cantSplit"); trPr.append(cs)
+            if i == 0 and len(rows) > 5:
+                th = OxmlElement("w:tblHeader"); trPr.append(th)
             for j, cell in enumerate(r):
                 c = tbl.cell(i, j)
                 c.width = Emu(widths[j] * 635)
@@ -332,7 +334,7 @@ class Builder:
                 p.style = self.doc.styles["Normal"]
                 p.paragraph_format.first_line_indent = Emu(0)
                 p.paragraph_format.alignment = WD_ALIGN_PARAGRAPH.LEFT
-                p.paragraph_format.keep_with_next = (i < len(rows) - 1)
+                p.paragraph_format.keep_with_next = (i < min(2, len(rows) - 1)) if len(rows) > 5 else (i < len(rows) - 1)
                 for k, bl in enumerate(cell):
                     if k:
                         p.add_run().add_break()
@@ -380,7 +382,7 @@ class Builder:
     def core(self, author):
         cp = self.doc.core_properties
         cp.author = author; cp.last_modified_by = author
-        cp.title = TITLE if self.mode == "author" else "IAMOT 2027 full paper (double-blind review version)"
+        cp.title = TITLE
         cp.subject = ""; cp.keywords = ""; cp.comments = ""; cp.category = ""
         now = datetime.datetime.now(datetime.timezone.utc).replace(microsecond=0, tzinfo=None)
         cp.created = now; cp.modified = now; cp.revision = 1
@@ -434,16 +436,16 @@ def main():
         d.append(("Data availability.", dd["Data availability"]))
         d.append(("Code availability.",
                   "Code and figure-generation scripts are available at " + CODE_URL + "."
-                  if mode == "author" else "[Repository link withheld for double-blind review.]"))
+                  if mode == "author" else "Code and figure-generation scripts are held in a replication package that is not linked in this review version."))
         d.append(("Ethics and privacy.", dd["Ethics and privacy"]))
         d.append(("Author contributions.",
                   "Sole author. Conceptualisation, data curation, formal analysis, investigation, "
                   "methodology, pre-registration, software, validation, visualisation, writing "
                   "\u2013 original draft, writing \u2013 review and editing: G. A. K. N. Jetty."
                   if mode == "author" else
-                  "Sole author. All contributor roles were performed by the author [name withheld for review]."))
+                  "Sole author; the author performed all contributor roles."))
         ack = ("Funding: " + plain(dd["Funding"]) + " Use of generative AI: " + plain(dd["Use of AI tools"]))
-        d.append(("Acknowledgments.", ack))
+        d.append(("Acknowledgments." if mode == "author" else "Funding and use of generative AI.", ack))
         d.append(("Disclosure of Interests.", plain(dd["Competing interests"])))
         bu.sources = [x for (l, x) in decl if l.startswith("Data and software sources")]
         bu.sources = ([{"t": "Strong", "c": [{"t": "Str", "c": "Data and software sources (not academic references)."}]},

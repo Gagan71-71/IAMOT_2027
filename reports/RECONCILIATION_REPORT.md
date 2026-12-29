@@ -1,3 +1,5 @@
+> **Superseded (2026-12-27):** page-count and title statements below describe earlier 18-page states. Current status: see `submission/IAMOT_2027_FINAL/FINAL_SUBMISSION_AUDIT.md` (12 pages, canonical title).
+
 # Manuscript-to-Pipeline Reconciliation Report
 
 > **Update, 26 December 2026.** The LNCS layout described below is historical. The submission format is the official IAMOT 2027 Word template; the current deliverables are in `submission/IAMOT_2027_FINAL/` (18 pages vs the 12-page limit, not yet compliant). See `reports/SUBMISSION_READINESS.md` and `reports/IAMOT_TEMPLATE_COMPLIANCE_AND_DOCX_COMPARISON.md`. The scientific findings in this report are unchanged.

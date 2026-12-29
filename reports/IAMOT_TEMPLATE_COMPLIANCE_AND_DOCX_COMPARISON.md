@@ -1,3 +1,5 @@
+> **Superseded (2026-12-27):** page-count and title statements below describe earlier 18-page states. Current status: see `submission/IAMOT_2027_FINAL/FINAL_SUBMISSION_AUDIT.md` (12 pages, canonical title).
+
 # IAMOT 2027 template compliance and DOCX comparison
 
 Date: 26 December 2026. Sources: `conference_materials/IAMOT2027_Full_Paper_Template.docx` and `conference_materials/IAMOT2027_CFP.pdf` (both supplied by the author).
@@ -18,7 +20,7 @@ Three Word versions exist. A paragraph, table, style, comment, tracked-change, f
 - **Decision:** `CORRECTED.docx` is the authoritative Word source (its cross-reference placement matches the LaTeX author manuscript, which reads "Mailed values show the same picture (Table 3)"). All three files are preserved: the first upload remains in git history, the other two are committed.
 - The IAMOT manuscripts were built from the LaTeX author manuscript (`lncs/TRACE_HR_2026_LNCS_AUTHOR.tex`) because it is the most recently corrected text. A numeric-token comparison of the final author DOCX against `CORRECTED.docx` shows no body-number differences; the only differences are section numbers, list numbers, figure-caption numbers, and "41%" (kept in the new abstract, absent from this comparison only because the abstract is reworded).
 
-**Title discrepancy (author decision):** the Word manuscripts are titled "Who Gets a Second Look? A Pre-Registered 2026 Test of Targeted Human Review for Algorithmic Property Assessment"; the LaTeX manuscripts, the pipeline README and the new IAMOT files use "Targeted Human Review of Automated Property Assessments: A Pre-Registered Test of Review-Allocation Strategies for Cook County's 2026 Residential Model". The LaTeX title was kept; the choice is the author's. The Word manuscripts also carry a suggested track (Track 1, alternative Track 4), which is an EasyChair field.
+**Title discrepancy (author decision):** the Word manuscripts are titled "[superseded earlier title; canonical title is in submission/IAMOT_2027_FINAL/README_SUBMISSION.md]"; the LaTeX manuscripts, the pipeline README and the new IAMOT files use "Targeted Human Review of Automated Property Assessments: A Pre-Registered Test of Review-Allocation Strategies for Cook County's 2026 Residential Model". The LaTeX title was kept; the choice is the author's. The Word manuscripts also carry a suggested track (Track 1, alternative Track 4), which is an EasyChair field.
 
 ## 2. Template requirements and status
 

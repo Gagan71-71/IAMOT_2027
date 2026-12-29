@@ -9,7 +9,7 @@
 ## Status (26 December 2026)
 
 - Author and blind manuscripts exist as editable DOCX plus PDF in the official template: `submission/IAMOT_2027_FINAL/`.
-- **They run 18 pages, not 12.** The limit is not met; reaching it needs author decisions on cuts (plan in `reports/IAMOT_TEMPLATE_COMPLIANCE_AND_DOCX_COMPARISON.md`).
+- **Both manuscripts now measure 12 pages** (LibreOffice rendering; Word page count not verified). See `submission/IAMOT_2027_FINAL/FINAL_SUBMISSION_AUDIT.md`.
 - The paper has not been submitted through EasyChair and no fees have been paid.
 
 ## Where things are
@@ -41,9 +41,6 @@ The public pipeline uses **mailed values** as a stand-in for **model values**, b
 
 ## Remaining author decisions and actions
 
-1. Decide the cuts to reach 12 pages, or confirm the limit with iamot@miami.edu.
-2. Resolve the title difference between the Word and LaTeX sources and the abstract-length conflict (template 150-250 vs website 250-500 words).
-3. Check the DOCX files in Microsoft Word.
-4. Upload the blind version through EasyChair before 31 December 2026; register an author by 14 February 2027.
+1. Upload the blind version through EasyChair before 31 December 2026; register an author by 14 February 2027.
 
 See `SUBMISSION_CHECKLIST.md`.
