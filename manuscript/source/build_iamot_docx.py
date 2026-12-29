@@ -26,7 +26,7 @@ AUTHOR_NAME = "Gagan Athresh Kalavathi Nanjunda Jetty"
 AUTHOR_ADDR = ("M.S. in Management of Technology, Arizona State University, "
                "Tempe, Arizona, USA")
 AUTHOR_EMAIL = "gaganathresh07@gmail.com"
-CODE_URL = "https://github.com/Gagan71-71/iamot_2027"
+CODE_URL = "https://github.com/Gagan71-71/IAMOT_2027"
 
 
 HEADFIX = {

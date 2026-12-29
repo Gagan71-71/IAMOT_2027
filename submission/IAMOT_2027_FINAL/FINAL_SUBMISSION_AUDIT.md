@@ -12,7 +12,7 @@ Renderer for the PDFs: LibreOffice 24.2 (Liberation Serif substitutes for Times 
 | Author DOCX in Microsoft Word | PASS — author-confirmed ("Page 1 of 12") | author-confirmed |
 | Blind DOCX in Microsoft Word | PASS — author-confirmed ("Page 1 of 12") | author-confirmed |
 
-Note: the Word confirmations were given for the DOCX files delivered on 27 Dec. The closeout of 28 Dec then made small edits (see section 9), rebuilt both DOCX/PDF files and again measured 12 pages in the PDFs. Re-opening the two final DOCX files in Word is recommended before upload.
+Note: the Word page counts are the author's own report; Claude did not inspect Word.
 
 ## 2. Length, abstract, keywords, title
 
@@ -86,7 +86,7 @@ The author version is unchanged in these places and remains identified and compl
 | Funding statement | PASS: "This research received no external funding or sponsorship." |
 | Competing-interest statement (Disclosure of Interests) | PASS: "The author declares no known financial or organizational conflicts of interest related to this research." |
 | AI-use disclosure | PASS: Claude (Anthropic) used for code drafting, data-pipeline development, statistical verification, manuscript formatting and copy-editing; not an author; analytical decisions, design, hypotheses, pre-registration, data acquisition and interpretation by the author |
-| Data/code availability (author version) | PASS: replication package at the GitHub repository; blind version states the package exists but is not linked |
+| Data/code availability | PASS: author version gives https://github.com/Gagan71-71/IAMOT_2027 (repository set to private); blind version states the package exists but is not linked, with no URL, user name or author name |
 | Pre-registration wording | PASS: described as an internal pre-registration, hashed, not lodged with a public registry (stated in Methods and Limitations) |
 | 23/24 strategy-budget cells (95.8%) vs 2/4 hypothesis-level agreement (50%) | PASS: both stated in Limitations; H1 and H3 match, H2 and RQ4 differ |
 | Mailed-value proxy limitation; no causal claim that review improves accuracy | PASS |
@@ -98,11 +98,18 @@ The author version is unchanged in these places and remains identified and compl
 | Official IAMOT Word template controls formatting (A4, margins 4.40/5.20 cm, template styles, 12-page maximum) | PASS |
 | Website: 6,000–8,000 words vs template: 12 pages | UNRESOLVED; 12 pages followed, manuscript not padded |
 | Template abstract 150–250 words vs website/CFP 250–500 words | UNRESOLVED; 236-word abstract kept |
-| Clarification email to iamot@miami.edu | draft prepared (`CLARIFICATION_EMAIL_DRAFT.md`); NOT SENT, needs author approval |
+| Author decision | The author chose to follow the official Word template. IAMOT has not been contacted and has not formally resolved the conflict. |
 
 ## 9. Changes made in this closeout
 
 Blind wording (section 4); two stale figure pointers removed and one inaccurate caption sentence corrected (section 3); figures re-drawn at print size from unchanged data, plotting script `pipeline/generate_figures.py` updated for size, font and legend placement only; this audit and README refreshed. No findings, numbers, citations or conclusions changed.
+
+## 9b. Administrative closeout (28 Dec, later pass)
+
+- AI-use disclosure compared in the final author and blind DOCX files: identical wording (the blind version heads the paragraph "Funding and use of generative AI", the author version "Acknowledgments"). Checked against the work performed (code drafting, data-pipeline development, statistical verification, formatting, copy-editing; decisions, design, hypotheses, pre-registration, data acquisition and interpretation by the author). No correction needed; unchanged.
+- Author version Code availability now gives https://github.com/Gagan71-71/IAMOT_2027 (previously a lower-case variant of the path). Blind version unchanged: no URL, user name or author name.
+- The clarification email draft was removed from the package, README and audit.
+- The repository was changed from public to private after the push. Making it private does not undo earlier public exposure, forks, caches or existing clones. Reviewers cannot open a private repository, which is why the blind version does not link it.
 
 ## 10. Package integrity and Git
 

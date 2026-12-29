@@ -41,9 +41,6 @@ The public pipeline uses **mailed values** as a stand-in for **model values**, b
 
 ## Remaining author decisions and actions
 
-1. Decide the cuts to reach 12 pages, or confirm the limit with iamot@miami.edu.
-2. Resolve the title difference between the Word and LaTeX sources and the abstract-length conflict (template 150-250 vs website 250-500 words).
-3. Check the DOCX files in Microsoft Word.
-4. Upload the blind version through EasyChair before 31 December 2026; register an author by 14 February 2027.
+1. Upload the blind version through EasyChair before 31 December 2026; register an author by 14 February 2027.
 
 See `SUBMISSION_CHECKLIST.md`.
